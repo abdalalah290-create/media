@@ -113,7 +113,7 @@ dialog iframe{width:100%;aspect-ratio:16/10;border:0;border-radius:12px;backgrou
 dialog::backdrop{background:#1c0b25a8}
 dialog form{display:grid;gap:16px;padding:20px}
 label.f{display:grid;gap:5px;font-weight:600}label.f small,.hint{font-weight:400;color:var(--dim);font-size:14px}
-.deps{border:1px solid var(--line);border-radius:10px;max-height:210px;overflow:auto;padding:4px 12px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.roles label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:48px;cursor:pointer}.roles label:has(:checked){border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act);font-weight:600}.roles input{width:20px;min-height:20px;accent-color:#7a3b98;flex:none}.deps{border:1px solid var(--line);border-radius:10px;max-height:210px;overflow:auto;padding:4px 12px}
 .deps label{display:flex;gap:10px;align-items:center;padding:8px 0;font-weight:400}.deps input{width:22px;min-height:22px;flex:none;accent-color:#7a3b98}
 fieldset{border:0;padding:0;margin:0}legend{font-weight:600;padding:0;margin-bottom:5px}
 .err{color:var(--late);font-weight:600}.err:empty{display:none}
@@ -414,16 +414,16 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
  if(f.id==='tf'){const v=vals(),id=dlg.id,o=id&&T(id);if(!v.title)return;
   if(o&&o.due!==v.due)v.moved={from:o.due,by:me()?.name||'',at:Date.now()};
   if(await save(()=>id?db.doc('tasks/'+id).update(v):db.collection('tasks').add({...v,state:'todo',by:meId||'',at:Date.now()}))){shut();toast(id?'انحفظ التعديل.':'انضافت المهمة.')}}
- if(f.id==='jf'){const n=$('j-name').value.trim(),k=$('j-team').value,first=f.dataset.first;if(!n)return;if(!k){$('jerr').textContent='اختر فريقك.';return}
+ if(f.id==='jf'){const n=$('j-name').value.trim(),first=f.dataset.first,rl=first?'pm':(f.querySelector('[name=j-role]:checked')?.value||'member'),k=['pres','vp'].includes(rl)?'mgmt':$('j-team').value;if(!n)return;if(!k){$('jerr').textContent='اختر فريقك.';return}
   if(first&&!await save(()=>db.doc('settings/main').set({name:'معرض الإعلام',date:$('j-date').value,start:key(new Date()),owner:meId})))return;
-  await save(()=>db.doc('members/'+meId).set({name:n,team:k,role:first?'pm':'member',want:first?'pm':$('j-role').value,email:auth.currentUser.email,ok:!!first,at:Date.now()}))}
+  await save(()=>db.doc('members/'+meId).set({name:n,team:k,role:first?'pm':'member',want:rl,email:auth.currentUser.email,ok:!!first,at:Date.now()}))}
  if(['pf','nf','gf'].includes(f.id))await listSubmit(f);
  if(f.id==='hf'){const t=T(dlg.id),l=$('h-link').value.trim(),x={work:l,workNote:$('h-note').value.trim()};if(l&&!/^https:\/\//.test(l)){$('herr').textContent='الرابط لازم يبدأ بـ https';return}if(t){const b=boss(t.team);shut();await state(t,b?'done':'review',{...x,sentAt:Date.now(),back:''});if(!b&&T(t.id))toast('وصلت للدايركتر، ينتظر اعتماده.')}}
  if(f.id==='bf'){const t=T(dlg.id),n=$('b-n').value.trim();if(t&&n&&await save(()=>db.doc('tasks/'+t.id).update({state:'todo',back:n}))){shut();toast('رجعت إلى '+own(t)+'.')}}
  if(f.id==='mf'){const v={name:$('m-name').value.trim()},id=dlg.id;if($('m-role')){v.team=$('m-team').value;v.role=$('m-role').value}if(v.name&&await save(()=>db.doc('members/'+id).update(v)))shut()}
  if(f.id==='ef'&&await save(()=>db.doc('settings/main').update({name:$('e-name').value.trim(),date:$('e-date').value})))shut()
  }finally{b.disabled=false}});
-document.addEventListener('change',e=>{if(e.target.id==='f-team'){owners($('f-owner').value);document.querySelectorAll('#tf [data-t]').forEach(l=>l.hidden=l.dataset.t===e.target.value)}if(e.target.id==='j-team'&&$('j-role'))$('j-role').innerHTML=opts((e.target.value==='mgmt'?['pres','vp']:['member','dir']).map(k=>[k,ROLES[k]]),'');if(e.target.id==='as')demoAs(e.target.value);if(e.target.closest('#tf'))warn()});
+document.addEventListener('change',e=>{if(e.target.id==='f-team'){owners($('f-owner').value);document.querySelectorAll('#tf [data-t]').forEach(l=>l.hidden=l.dataset.t===e.target.value)}if(e.target.name==='j-role')$('j-tl').hidden=['pres','vp'].includes(e.target.value);if(e.target.id==='as')demoAs(e.target.value);if(e.target.closest('#tf'))warn()});
 $('who').onclick=who;
 $('dlg').addEventListener('close',()=>{const e=$('dlg');if(!e.open){dlg=null;if(e.querySelector('iframe')){e._h='';e.textContent=''}}});
 addEventListener('hashchange',()=>{render();scrollTo(0,Math.min(scrollY,document.querySelector('nav').offsetTop))});
@@ -436,9 +436,8 @@ const FAKE='<div class="in"><h2>محاكاة صفحة قوقل</h2><p>في ال�
 let dIn=false;
 function demoAs(v){leave();location.hash='';scrollTo(0,0);if(v!=='new'){auth=null;return enter(v)}
  auth={demo:true,currentUser:{displayName:'',email:'demo.new@psu.example'},signOut(){dIn=false;demoAs('new')}};dIn?enter('new'):gate(LOGIN)}
-const joinF=first=>`<form id="jf" ${first?'data-first="1"':''}><h2>${first?'أنت أول واحد يدخل':'اختر فريقك'}</h2>${first?'<p>بتكون مدير المشروع، وتقدر تقبل الأعضاء وتعيّن الدايركترز.</p>':''}
- <label class="f">اسمك<input id="j-name" required maxlength="50" value="${esc(auth?.currentUser?.displayName)}"></label><label class="f">فريقك<select id="j-team">${opts(first?TO:[['','اختر'],...TO,['mgmt','رئاسة النادي']],first?'pm':'')}</select></label>
- ${first?'':`<label class="f">دورك <small>طلبك يوصل للمسؤول ويتأكد منه، والدور ما يتفعل إلا بعد موافقته</small><select id="j-role"></select></label><p class="err" id="jerr"></p>`}
+const joinF=first=>`<form id="jf" ${first?'data-first="1"':''}><h2>${first?'أنت أول واحد يدخل':'عرّف بنفسك'}</h2>${first?'<p>بتكون مدير المشروع، وتقدر تقبل الأعضاء وتعيّن الدايركترز.</p>':''}
+ <label class="f">اسمك<input id="j-name" required maxlength="50" value="${esc(auth?.currentUser?.displayName)}"></label>${first?`<label class="f">فريقك<select id="j-team">${opts(TO,'pm')}</select></label>`:`<fieldset><legend>وش دورك في النادي؟</legend><p class="hint">طلبك يوصل للمسؤول ويتأكد منه، والدور ما يتفعل إلا بعد موافقته.</p><div class="roles">${[['member','عضو في فريق'],['dir','دايركتر فريق'],['pres','رئيس النادي'],['vp','نائب الرئيس']].map(([k,n],i)=>`<label><input type="radio" name="j-role" value="${k}"${i?'':' checked'}><span>${n}</span></label>`).join('')}</div></fieldset><label class="f" id="j-tl">أي فريق؟<select id="j-team">${opts([['','اختر'],...TO],'')}</select></label><p class="err" id="jerr"></p>`}
  ${first?'<label class="f">يوم المعرض <small>تقدر تغيّره بعدين</small><input id="j-date" type="date"></label>':''}<button class="go">${first?'ابدأ المشروع':'أرسل الطلب'}</button><button type="button" class="txt" data-a="out">ادخل بحساب ثاني</button></form>`;
 const waitF=m=>`<div class="in"><h2>وصل طلبك يا ${esc(m.name)}</h2><p>${m.want&&m.want!=='member'?'بانتظار مدير المشروع يأكد دورك.':'بانتظار دايركتر '+TEAMS[tk(m.team)]+' أو مدير المشروع يقبلك.'} الصفحة بتفتح لك لحالها أول ما يقبلك.</p><button data-a="out">تسجيل خروج</button></div>`;
 async function login(){if(auth.demo)return gate(FAKE);try{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({hd:DOMAIN,prompt:'select_account'});await auth.signInWithPopup(p)}catch(e){const x=$('lerr');if(x)x.textContent=/closed|cancelled/.test(e.code||'')?'':/popup|environment|storage/.test(e.code||'')?'المتصفح منع نافذة الدخول. افتح الرابط من سفاري أو كروم.':'ما ضبط الدخول. جرّب مرة ثانية.'}}
