@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>معرض الإعلام | رواد سلطان</title>
+<meta name="description" content="مهام فريق معرض الإعلام في نادي رواد سلطان: مين يشتغل على وش، ومتى التسليم، ومين الدور عليه.">
+<meta property="og:title" content="معرض الإعلام | رواد سلطان">
+<meta property="og:description" content="كل مهمة لها صاحب وموعد، وكل فريق يعرف متى دوره.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_SA">
+<!--OGIMAGE-->
+<meta name="theme-color" content="#3a1b49">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233a1b49'/%3E%3Cg stroke-width='3.4' stroke-linecap='round'%3E%3Cpath stroke='%236f9bff' d='M7 13v6'/%3E%3Cpath stroke='%23ff6cc4' d='M13 8v16'/%3E%3Cpath stroke='%2330d5c8' d='M19 11v10'/%3E%3Cpath stroke='%23ffb03a' d='M25 14v4'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17101c);--soft:light-dark(#f5f1f6,#231829);--line:light-dark(#e2d9e5,#3d2c46);--ink:light-dark(#24132c,#f6eff8);--dim:light-dark(#67566e,#bcaac4);--deep:#3a1b49;--act:light-dark(#3a1b49,#f3d9ff);--on:light-dark(#fff,#2a1235);--late:light-dark(#c8102e,#ff8593);--pod:#2456e6;--dsn:#c02d86;--pm:#0b7f78;--mkt:#a86200}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alexandria,Tahoma,sans-serif;line-height:1.3;margin:0;font-weight:700}h2{font-size:24px}h3{font-size:17px}p{margin:0}
+.w{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 14px}
+button{cursor:pointer;font-weight:600}button.go{background:var(--act);color:var(--on);border-color:var(--act)}button.txt{border:0;background:none;padding-inline:6px;text-decoration:underline;text-underline-offset:4px}
+input,select,textarea{width:100%}:focus-visible{outline:3px solid #b56be0;outline-offset:2px}
+.dim{color:var(--dim)}.late{color:var(--late);font-weight:600}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#gate{position:fixed;inset:0;z-index:20;overflow:auto;background:var(--deep);color:#fff;display:grid;grid-template-rows:auto 1fr auto;gap:18px;padding:22px 0 0}
+#gate .w{width:100%}#gate h1{font-size:clamp(30px,6vw,52px);line-height:1.2;margin-top:18px}
+#gate p{font-size:clamp(17px,2.4vw,21px);color:#ecd9f4;max-width:36ch;margin:8px auto 0}
+#gc{background:var(--bg);color:var(--ink);border-radius:26px 26px 0 0;padding:26px 0 max(30px,env(safe-area-inset-bottom))}
+#gc form,#gc .in{display:grid;gap:14px;max-width:520px;margin:auto;padding-inline:20px}#gc p{color:var(--dim);font-size:16px;margin:0;max-width:none}#gc .go{min-height:54px;font-size:18px}
+body:has(#gate:not([hidden])){overflow:hidden}
+#demo{background:#ffd9a0;color:#3b2200;padding:8px 0;font-size:15px}#demo select{width:auto;background:#fff;color:#3b2200;color-scheme:light}
+</style>
+<div id="gate">
+<div style="align-self:center"><div class="lamp" role="img" aria-label="شعار رواد سلطان"></div><div class="w" style="text-align:center"><h1>معرض الإعلام</h1><p>كل مهمة لها صاحب وموعد، وكل فريق يعرف متى دوره.</p></div></div>
+<div id="gc"><div class="in"><p>لحظة</p></div></div></div>
+<div id="demo" hidden><div class="w row"><span>نسخة تجربة، البيانات أمثلة وما تنحفظ. شوفها كأنك:</span><select id="as" aria-label="جرّب كأنك"></select><label class="row" style="flex:1 1 200px;flex-wrap:nowrap;min-width:0"><span style="white-space:nowrap">إضاءة الشعار</span><input id="lp" type="range" min="0" max="100" aria-label="جرّب إضاءة الشعار" style="padding:0;border:0;background:none;accent-color:#8a4b00;width:auto;flex:1;min-width:0"></label></div></div>
+<style>
+header{background:var(--deep);color:#fff;padding-block:18px 0}
+header button{background:#ffffff1c;border-color:#ffffff40;color:#fff;font-size:15px}
+#ttl{font-size:clamp(27px,5vw,38px);margin-top:6px}
+#left{font-size:18px;color:#ecd9f4}
+.lamp{--p:0;position:relative;display:grid;place-items:center;padding:10px 16px;isolation:isolate}.lamp>*{grid-area:1/1}
+.lamp::before{content:"";grid-area:1/1;z-index:-1;width:min(560px,100%);aspect-ratio:1.3;border-radius:50%;background:radial-gradient(closest-side,#ffc86b8c,#ffb34d33 45%,transparent);opacity:var(--p)}
+.lamp img{display:block;width:auto;max-width:min(82vw,460px)}header .lamp img{height:clamp(180px,36vw,270px);object-fit:contain}#gate .lamp img{height:clamp(220px,40vh,380px);object-fit:contain}
+.lamp span{font:700 clamp(52px,14vw,96px)/1.25 Alexandria,Tahoma,sans-serif;text-align:center}header .lamp span{font-size:clamp(40px,10.5vw,84px)}#gate .lamp span{font-size:clamp(56px,16vw,130px)}
+.lamp .off{filter:brightness(.3);opacity:.85}.lamp span.lit{color:#fff6e0}
+.lamp .lit{opacity:var(--p);filter:drop-shadow(0 0 calc(2px + var(--p)*6px) #ffe6ad) drop-shadow(0 0 calc(var(--p)*30px) #ffb040)}.lamp .off,.lamp .lit{transition:opacity .4s}
+#ttl,#left{text-align:center}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;max-width:720px;margin-inline:auto}
+nav a{color:var(--dim);text-decoration:none;text-align:center;padding:13px 2px 10px;border-bottom:4px solid transparent;font-weight:600;font-size:15px}
+header{padding-bottom:14px}#ends{padding-bottom:0!important}.col{display:grid;gap:22px}.col:empty{display:none}
+nav a[aria-current]{color:var(--ink);border-color:var(--act)}
+main{padding-block:26px 110px;min-height:55vh}
+#note{background:var(--late);color:var(--bg);padding:10px 0;font-weight:600}
+</style>
+<header><div class="w">
+  <div class="row" style="justify-content:flex-end"><button id="who" type="button">حسابي</button></div>
+  <div class="lamp" role="img" aria-label="شعار رواد سلطان"></div>
+  <h1 id="ttl">معرض الإعلام</h1>
+  <p id="left">جاري التحميل</p>
+</div></header>
+<div id="note" hidden><div class="w" id="notet"></div></div>
+<nav aria-label="الأقسام"><div class="w" id="tabs"></div></nav>
+<style>
+section{display:grid;gap:22px}.grp{display:grid;gap:10px}
+.card{display:grid;gap:8px;background:var(--soft);border-radius:14px;padding:14px 16px}
+.card h3 button{all:unset;cursor:pointer;overflow-wrap:anywhere}.card h3 button:focus-visible{outline:3px solid #b56be0;outline-offset:3px;border-radius:4px}
+.card.done h3{text-decoration:line-through;color:var(--dim)}
+.card .meta{font-size:15px}
+.tag{color:#fff;border-radius:6px;padding:2px 9px;font-size:14px;font-weight:600;white-space:nowrap}
+.st{font-size:14px;font-weight:600;border:1px solid currentColor;border-radius:6px;padding:1px 9px;white-space:nowrap}
+.pod{background:var(--pod)}.dsn{background:var(--dsn)}.pm{background:var(--pm)}.mkt{background:var(--mkt)}
+details summary{cursor:pointer;font-weight:600;padding:10px 0}details[open]{display:grid;gap:10px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seg button{font-size:15px;align-content:start;display:grid;justify-items:center;line-height:1.4;padding:12px 4px}.seg b{font:700 30px/1.2 Alexandria,Tahoma,sans-serif}.seg button[aria-pressed=true]{background:var(--act);color:var(--on)}.seg .red{color:var(--late)}.seg .red[aria-pressed=true]{background:#c8102e;color:#fff;border-color:#c8102e}
+.tri{display:grid;gap:20px;align-items:start}@media(max-width:799px){.tri>:not(.on){display:none}}@media(min-width:800px){.tri{grid-template-columns:repeat(3,1fr)}.seg{display:none}}
+.wa{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--act);color:var(--on);font-weight:600;text-decoration:none}
+.st{white-space:normal}.stt{font-size:14px;font-weight:600;border-radius:6px;padding:2px 10px;background:var(--line)}.ok .stt{background:var(--pm);color:#fff}.bad .stt{background:#c8102e;color:#fff}.imp{display:grid;gap:8px;font-size:15px}.imp .tag{white-space:normal}.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--act);border-radius:9px}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));align-items:start}
+.empty{background:var(--soft);border-radius:16px;padding:26px 20px;display:grid;gap:14px;justify-items:start}
+.chain{display:flex;flex-wrap:wrap;gap:6px 0}.chain span{color:#fff;padding:7px 14px;font-size:15px;font-weight:600}.chain span:first-child{border-radius:0 10px 10px 0}.chain span:last-child{border-radius:10px 0 0 10px}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.pick button{display:grid;align-content:center;line-height:1.5;padding:8px 4px;font-size:15px}.pick small{font-size:14px;font-weight:400}.pick button[aria-pressed=true]{color:#fff;border-color:transparent}
+@media(max-width:520px){.pick{grid-template-columns:1fr 1fr}}
+.mem{display:flex;flex-wrap:wrap;gap:8px}.mem button{min-height:44px;font-weight:500;font-size:15px}
+.tools{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+#fab{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));inset-inline-end:18px;z-index:6;border-radius:99px;padding:12px 22px;box-shadow:0 6px 20px #0005}
+</style>
+<main class="w">
+  <section id="v-all" hidden></section>
+  <section id="v-mine" hidden><div id="m-a" class="col"></div><div id="m-l" class="col"></div></section>
+  <section id="v-flow" hidden></section>
+  <section id="v-teams" hidden><div id="t-a" class="col"></div><div id="t-tabs"></div><div id="t-sheet"></div><div id="t-list"></div><div id="t-b" class="col"></div></section>
+</main>
+<style>
+.leg{display:grid;grid-template-columns:repeat(4,auto);gap:8px;justify-content:start}@media(max-width:520px){.leg{grid-template-columns:1fr 1fr;justify-content:stretch}}.leg button{display:flex;gap:8px;align-items:center;font-size:15px}.leg button[aria-pressed=true]{color:#fff;border-color:transparent}.leg i,.dots i{width:10px;height:10px;border-radius:50%;flex:none}.leg [aria-pressed=true] i{background:#fff}
+.cal{border:1px solid var(--line);border-radius:14px;overflow:hidden}.wk,.gr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.wk{background:var(--soft);text-align:center;font-weight:600;font-size:14px}.wk span{padding:8px 0}.wk s{text-decoration:none}
+.cd{border:1px solid var(--line);border-width:1px 0 0 1px;min-height:62px;display:grid;align-content:start}.cd:nth-child(7n){border-left:0}.cd.no{background:var(--soft)}.cd>button{border:0;border-radius:0;background:none;padding:6px 2px;min-height:62px;display:grid;justify-items:center;align-content:start;gap:3px}.cd b{width:30px;height:30px;line-height:30px;border-radius:50%;text-align:center}.cd.now b{background:var(--act);color:var(--on)}.cd.sel{background:var(--soft);box-shadow:inset 0 0 0 2px var(--act)}.cd.ev{background:var(--deep);color:#fff}.cd em{font:600 13px/1.2 inherit;font-style:normal}
+.dots{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;align-items:center}.dots i{width:8px;height:8px}.dots u{text-decoration:none;font-size:13px;line-height:8px}.off{opacity:.4}.chips{display:none}
+@media(max-width:520px){.wk{font-size:13px}.wk s{display:none}}
+@media(min-width:800px){.cd{min-height:118px}.cd>button{min-height:44px;justify-items:start;padding:6px 8px;grid-auto-flow:column;align-items:center}.dots{display:none}.chips{display:grid;gap:3px;padding:0 5px 6px}.chips button{border:0;color:#fff;min-height:28px;padding:3px 8px;border-radius:6px;font-size:14px;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chips small{padding-inline:6px;font-size:13px}}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--act)}.tabs button{flex:none;border-radius:10px 10px 0 0;border-bottom:0}.tabs [aria-pressed=true]{background:var(--act);color:var(--on)}
+#t-tabs:empty,#t-list:empty,#t-sheet:empty{display:none}#v-teams{gap:16px}.names{display:grid;gap:0}.nm{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.nm>button{text-align:start;overflow-wrap:anywhere}.xl.ls{min-width:640px}.xl.ls tr>:nth-child(3){width:150px}.xl.ls td button{border:0;background:none;text-align:start;width:100%;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}
+.xl{border-collapse:separate;border-spacing:0;width:100%;min-width:980px;border:1px solid var(--line);border-width:1px 1px 0 0}.xl th{background:var(--soft);text-align:start;padding:9px 12px;font-size:15px}.xl td,.xl th{border:1px solid var(--line);border-width:0 0 1px 1px}.xl td{padding:0}.xl input,.xl select{border:0;border-radius:0;background:transparent;min-height:48px;padding-inline:10px}.xl option{background:var(--bg)}.xl :focus-visible{outline-offset:-3px}.xl .sst{min-width:135px;padding-inline:8px;font-size:14px}.xl .sst button{font-size:14px;text-align:start}.xl tr>:first-child{position:sticky;inset-inline-start:0;background:var(--bg);width:21%;min-width:160px;z-index:1}.xl th:first-child{background:var(--soft)!important}.xl tr>:nth-child(2){min-width:140px}.xl tr>:nth-child(3){width:215px}.xl tr>:nth-child(4){min-width:300px}.xl.ls tr>:nth-child(4){min-width:150px}.tos{white-space:nowrap}.tos button{min-height:40px;padding:4px 10px;margin:4px 0 4px 0;margin-inline-start:6px;font-size:14px;border-radius:99px;font-weight:500}.tos button[aria-pressed=true]{color:#fff;border-color:transparent;font-weight:600}.scroll{overflow-x:auto}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,calc(100vw - 24px));max-height:88vh;background:var(--bg);color:var(--ink)}
+dialog iframe{width:100%;aspect-ratio:16/10;border:0;border-radius:12px;background:#000}dialog:has(iframe){width:min(900px,calc(100vw - 24px))}.lk{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;color:inherit;font-weight:600;text-decoration:none;background:var(--bg)}.got{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+dialog::backdrop{background:#1c0b25a8}
+dialog form{display:grid;gap:16px;padding:20px}
+label.f{display:grid;gap:5px;font-weight:600}label.f small,.hint{font-weight:400;color:var(--dim);font-size:14px}
+.deps{border:1px solid var(--line);border-radius:10px;max-height:210px;overflow:auto;padding:4px 12px}
+.deps label{display:flex;gap:10px;align-items:center;padding:8px 0;font-weight:400}.deps input{width:22px;min-height:22px;flex:none;accent-color:#7a3b98}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600;padding:0;margin-bottom:5px}
+.err{color:var(--late);font-weight:600}.err:empty{display:none}
+#toast:not(:popover-open){display:none}#toast{position:fixed;inset:auto 16px 84px;border:0;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 18px;z-index:9;display:flex;gap:12px;align-items:center;min-height:48px}
+</style>
+<dialog id="dlg" aria-label="نافذة"></dialog>
+<div id="toast" role="status" popover="manual"></div>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+<script>
+{
+// إعدادات المشروع من صفحة فايربيس. إذا بقيت فاضية يشتغل الموقع كنسخة تجربة.
+const CONFIG={apiKey:"AIzaSyDa0LWHFRFm3ORBG0QA3Qge1CVcGb8Qpn8",authDomain:"rwad-sultan-media.firebaseapp.com",projectId:"rwad-sultan-media",appId:"1:697786232016:web:b0427c3999134b95fc02d5"};
+const DOMAIN='psu.edu.sa';
+const TEAMS={pod:'البودكاست',dsn:'التصميم',pm:'إدارة المشاريع',mkt:'التسويق'}, TK=Object.keys(TEAMS);
+const ROLES={member:'عضو',dir:'دايركتر الفريق',pm:'مدير المشروع',pres:'رئيس النادي',vp:'نائب الرئيس'};
+const isTop=m=>['pm','pres','vp'].includes(m?.role),tname=k=>TEAMS[k]||'رئاسة النادي';
+const LATE='يرحم أمك عجّل',CHILL='كبّر الوسادة بس لا تفلّها',ST={wait:'تنتظر',ready:CHILL,review:'تنتظر الاعتماد',done:'تمت'};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};
+let db=null,tasks=[],members=[],lists=[],items=[],tab='',pend=[],set={},got={},auth=null,meId=null,team=ls.get('team')||'pod',view='mine',dlg=null,toastT,showDone=false;
+
+const me=()=>members.find(m=>m.id===meId);
+const mem=id=>members.find(m=>m.id===id);
+const T=id=>tasks.find(t=>t.id===id);
+const tk=k=>TEAMS[k]?k:'pm';
+const boss=k=>{const m=me();return !!m&&(isTop(m)||(m.role==='dir'&&m.team===k))};
+const canDo=t=>boss(t.team)||(me()&&t.owner===meId);
+const deps=t=>(Array.isArray(t.after)?t.after:[]).map(T).filter(Boolean);
+const kids=t=>tasks.filter(x=>deps(x).includes(t));
+const open=t=>deps(t).filter(d=>d.state!=='done');
+const st=t=>t.state==='done'?'done':t.state==='review'?'review':open(t).length?'wait':'ready';
+const time=t=>{const n=new Date(t.due).getTime();return isNaN(n)?Infinity:n};
+const isLate=t=>t.state!=='done'&&time(t)<Date.now();
+const byDue=(a,b)=>time(a)-time(b);
+const day0=d=>{d=new Date(d);d.setHours(0,0,0,0);return d};
+const dd=(a,b)=>Math.round((day0(b)-day0(a))/864e5);
+const F=o=>new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',o);
+const fDay=F({weekday:'long',day:'numeric',month:'long'}),fTime=F({hour:'numeric',minute:'2-digit'});
+const days=n=>n===1?'يوم واحد':n===2?'يومين':n<=10?n+' أيام':n+' يوم';
+const when=t=>{if(time(t)===Infinity)return'بدون موعد';const d=new Date(t.due),n=dd(new Date(),d);return (n===0?'اليوم':n===1?'بكرة':n===-1?'أمس':fDay.format(d))+'، '+fTime.format(d)};
+const evDate=()=>/^\d{4}-\d\d-\d\d$/.test(set.date||'')?new Date(set.date+'T00:00'):null;
+const own=t=>mem(t.owner)?.name||'بدون مسؤول';
+const tag=k=>`<span class="tag ${tk(k)}">${TEAMS[tk(k)]}</span>`;
+
+function toast(m,undo){clearTimeout(toastT);const e=$('toast');e.textContent=m;if(undo){const b=document.createElement('button');b.className='txt';b.textContent='تراجع';b.onclick=()=>{e.hidePopover();undo()};e.append(b)}e.hidePopover();e.showPopover();toastT=setTimeout(()=>e.hidePopover(),undo?8000:5000)}
+async function save(fn){if(!db){toast('الحفظ غير متاح. تأكد إنك مسجّل دخولك.');return false}try{await Promise.race([fn(),new Promise((_,n)=>setTimeout(n,9000,'slow'))]);return true}catch(e){toast(e?.code==='permission-denied'?'هذي مو من صلاحياتك. كلّم الدايركتر أو مدير المشروع.':e==='slow'?'النت ضعيف. بينحفظ إذا رجع الاتصال والصفحة مفتوحة.':'ما انحفظ. جرّب مرة ثانية بعد شوي.');return false}}
+const clean=t=>{const{id,...d}=t;return d};
+
+const after=t=>{const s=new Set,q=[t];while(q.length)kids(q.pop()).forEach(k=>{if(k!==t&&k.state!=='done'&&!s.has(k)){s.add(k);q.push(k)}});return[...s]};
+function impact(t){const a=after(t).sort(byDue),n=tasks.filter(x=>x.state!=='done'&&x!==t).length;if(!a.length)return'<div class="dim">ما فيه مهمة ثانية واقفة عليها.</div>';
+ return `<div class="imp"><b>تأخيرها يوقف ${a.length} من ${n} مهام باقية في المشروع</b><div class="bar"><i style="width:${Math.max(4,a.length/n*100)}%"></i></div><div class="row">${a.slice(0,4).map(k=>`<span class="tag ${tk(k.team)}">${TEAMS[tk(k.team)]}: ${esc(k.title)}</span>`).join('')}${a.length>4?`<span>و${a.length-4} غيرها</span>`:''}</div></div>`}
+function card(t){const s=st(t),w=open(t),l=isLate(t)&&s!=='review',g=s==='done'?[]:deps(t).filter(d=>d.state==='done'&&(d.work||d.workNote));
+ return `<article class="card ${s}" data-id="${esc(t.id)}"><h3><button data-a="open">${esc(t.title)}</button></h3>
+ <div class="meta">${view==='mine'?'':`<div>${esc(own(t))}${view==='all'?'، '+TEAMS[tk(t.team)]:''}${view==='flow'?` <span class="tag ${tk(t.team)}">${TEAMS[tk(t.team)]}</span>`:''}</div>`}${s==='done'?'':`<div class="${l?'late':'dim'}">${l?LATE+'، كان ':''}${esc(when(t))}</div>`}${w.map(d=>`<div class="dim">تنتظر ${TEAMS[tk(d.team)]}: ${esc(d.title)}</div>`).join('')}${s==='review'?'<div><b>سلّمتها، وتنتظر اعتماد الدايركتر</b></div>':''}${t.back&&s==='ready'?`<div class="late">رجعت لك للتعديل: ${esc(t.back)}</div>`:''}</div>${view==='mine'&&g.length?`<div class="got"><b>الشغل اللي وصلك</b>${g.map(d=>`<div>${TEAMS[tk(d.team)]}: ${esc(d.title)}</div>${work(d)}`).join('')}</div>`:''}${view==='mine'&&s!=='done'&&s!=='review'?impact(t):''}
+ ${s==='ready'&&t.owner===meId?'<div><button class="go" data-a="done">خلصت</button></div>':''}</article>`}
+let pick='';
+const root=t=>{const seen=new Set;let x=t;while(!seen.has(x)){seen.add(x);const w=open(x).sort(byDue)[0];if(!w)break;x=w}return x};
+const leadOf=t=>members.find(m=>m.team===t.team&&m.role==='dir');
+const left=t=>{const n=dd(new Date(),t.due);return isLate(t)?(n<0?'متأخرة '+days(-n):'متأخرة من اليوم'):n===0?'تتسلّم اليوم':n===1?'باقي يوم واحد':'باقي '+days(n)};
+function tell(t){const b=isLate(t)?root(t):t,d=leadOf(b),o=mem(b.owner),p=d||o;if(!p||p.id===meId)return'';
+ const x=`السلام عليكم ${p.name}\nمهمة: ${b.title}\n${o&&o.id!==p.id?'المسؤول: '+o.name+'\n':''}الموعد: ${when(b)} (${left(b)})\n${b!==t?'وواقفة عليها مهمة: '+t.title+' ('+TEAMS[tk(t.team)]+')\n':''}${o&&o.id!==p.id?(b.state==='review'?o.name+' سلّمها، وتنتظر اعتمادك.':'ياليت تتابع مع '+o.name+' وتعجّلون فيها، وتعطيني خبر متى تخلص.'):'ياليت نعجّل فيها، وعطني خبر متى تخلص.'}`;
+ return `<a class="wa" href="${esc('https://wa.me/?text='+encodeURIComponent(x))}" target="_blank" rel="noopener">بلّغ ${esc(p.name)}${d?' (دايركتر '+TEAMS[tk(b.team)]+')':''}</a>`}
+function pmCard(t){const s=st(t),l=isLate(t),b=root(t),near=!l&&s!=='done'&&dd(new Date(),t.due)<=3,w=l||near?tell(t):'';
+ return `<article class="card pc ${s==='done'?'ok':l?'bad':''}" data-id="${esc(t.id)}"><div class="row sp"><span class="stt">${s==='done'?'خلصت':s==='review'?'عند الدايركتر يعتمدها':l?LATE:CHILL}</span>${s==='done'?'':`<b class="${l?'late':''}">${left(t)}</b>`}</div><h3><button data-a="open">${esc(t.title)}</button></h3>
+ <div class="meta"><div>الموعد: ${esc(when(t))}</div><div>على: ${esc(own(t))}، ${TEAMS[tk(t.team)]}</div>${s==='wait'?`<div class="${l?'late':'dim'}">واقفة على ${TEAMS[tk(b.team)]}: ${esc(b.title)}</div>`:''}</div>${w?`<div>${w}</div>`:''}</article>`}
+const AUD=()=>{const O=members.filter(m=>m.id!==meId),lt=new Set(tasks.filter(t=>isLate(t)&&t.state!=='review').map(t=>t.owner)),sn=new Set(tasks.filter(t=>t.state!=='done'&&t.state!=='review'&&dd(new Date(),t.due)>=0&&dd(new Date(),t.due)<=3).map(t=>t.owner));
+ return[['all','كل الأعضاء',O],['dir','الدايركترز',O.filter(m=>m.role==='dir')],['late','اللي عليهم مهام متأخرة',O.filter(m=>lt.has(m.id))],['soon','اللي مواعيدهم خلال 3 أيام',O.filter(m=>sn.has(m.id))],...TO.map(([k,n])=>['t-'+k,'فريق '+n,O.filter(m=>m.team===k)])]};
+function MSG(k){const e=evDate(),x=e?dd(new Date(),e):0,d=tasks.filter(t=>t.state==='done').length,N=set.name||'معرض الإعلام',u=location.protocol==='https:'?'\nمهامكم هنا: '+location.origin+location.pathname:'',end=`${u}\n\n${me().name}\n${ROLES[me().role]}، رواد سلطان`,L=x>0?`باقي ${days(x)} على ${N}`:'';
+ return{go:['يعطيكم العافية يا رواد سلطان',`السلام عليكم يا رواد سلطان،\n\n${L?L+(d?`، وخلصنا للحين ${d} من ${tasks.length} مهام.`:'.')+'\n\n':''}كل مهمة تخلص تقرّبنا من معرض نفتخر فيه كلنا، والشغل اللي تسوونه واضح أثره. كملوا على هالروح، وأي أحد محتاج مساعدة يكلم الدايركتر حقه أو يكلمني.\n${end}`],
+  rem:['تذكير بمواعيد '+N,`السلام عليكم،\n\n${L?L+'. ':''}ياليت كل واحد يدخل الموقع اليوم ويتأكد من مهامه ومواعيدها، ويحدّث اللي خلص منها.\n\nوإذا فيه شي معطلك أو الموعد ما يناسبك، كلم الدايركتر حقك من الحين عشان نلحق نرتبها.\n${end}`],
+  late:['مهمتك تحتاج متابعة',`السلام عليكم،\n\nعندك مهمة في ${N} فات موعدها، وفيه شغل ثاني ممكن يكون واقف عليها. ياليت تخلصها في أقرب وقت، وتحدّثها في الموقع.\n\nوإذا فيه شي معطلك، علّم الدايركتر حقك ونساعدك فيه.\n${end}`]}[k]}
+function mailForm(){const M=MSG('go');show({kind:'mail'},`<form id="ml">${top_('راسل الفريق بالإيميل')}<label class="f">لمين؟<select id="ml-a">${opts(AUD().map(([k,n,a])=>[k,`${n} (${a.length})`]),'all')}</select></label>
+ <label class="f">نوع الرسالة<select id="ml-t">${opts([['go','تحفيزية'],['rem','تذكير بالمواعيد'],['late','متابعة مهمة متأخرة']],'go')}</select></label><label class="f">العنوان<input id="ml-s" maxlength="120" value="${esc(M[0])}"></label><label class="f">الرسالة <small>عدّل فيها على كيفك</small><textarea id="ml-b" rows="10" maxlength="1000">${esc(M[1])}</textarea></label>
+ <p class="hint" id="ml-n"></p><div class="row"><a class="wa" id="ml-g" target="_blank" rel="noopener">افتحها في جيميل</a><a class="lk" id="ml-m">افتحها في تطبيق البريد</a><button type="button" data-a="mails">انسخ الإيميلات</button></div></form>`);mailSync()}
+const mailTo=()=>[...new Set((AUD().find(x=>x[0]===$('ml-a').value)?.[2]||[]).map(m=>(m.email||'').trim()).filter(x=>/^[\w.+-]+@[\w.-]+$/.test(x)))];
+function mailSync(){const E=mailTo(),q=encodeURIComponent,s=q($('ml-s').value),b=$('ml-b').value,ok=E.length>0;$('ml-g').hidden=$('ml-m').hidden=!ok;
+ $('ml-g').href=`https://mail.google.com/mail/?view=cm&fs=1&bcc=${q(E.join(','))}&su=${s}&body=${q(b)}`;$('ml-m').href=`mailto:?bcc=${E.map(q).join(',')}&subject=${s}&body=${q(b.replace(/\n/g,'\r\n'))}`;
+ $('ml-n').textContent=ok?`بتوصل إلى ${E.length===1?'شخص واحد':E.length===2?'شخصين':E.length<=10?E.length+' أشخاص':E.length+' شخص'}، وما أحد يشوف إيميلات الباقين. تنفتح لك جاهزة، وأنت تضغط إرسال.`:'ما فيه أحد ينطبق عليه هالاختيار الحين.'}
+document.addEventListener('input',e=>{if(e.target.closest('#ml'))mailSync()});
+document.addEventListener('change',e=>{if(e.target.id==='ml-t'){const M=MSG(e.target.value);$('ml-s').value=M[0];$('ml-b').value=M[1];if(e.target.value==='late')$('ml-a').value='late';mailSync()}else if(e.target.id==='ml-a')mailSync()});
+function vAll(){if(!got.members||!got.tasks)return'<p class="dim">جاري التحميل</p>';
+ const n=tasks.filter(t=>t.state!=='done').sort(byDue),A={late:[LATE,n.filter(isLate)],todo:[CHILL,n.filter(t=>!isLate(t))],done:['منجزة',tasks.filter(t=>t.state==='done').sort((a,b)=>(b.doneAt||0)-(a.doneAt||0))]},k=pick||(A.late[1].length?'late':'todo'),
+ E={late:'ما فيه شي متأخر.',todo:tasks.length?'ما فيه مهام باقية.':'ما فيه مهام للحين. تنضاف من صفحة الدايركترز، أو كل دايركتر يضيف مهام فريقه.',done:'ما خلصت مهمة للحين.'};
+ return `${pend.length?`<div class="card row sp"><b>${pend.length===1?'فيه طلب انضمام':'طلبات انضمام: '+pend.length}</b><a href="#teams" style="color:inherit">راجعها</a></div>`:''}${revBox(tasks.filter(t=>t.state==='review'&&!leadOf(t)))}<div class="seg">${Object.entries(A).map(([x,[h,a]])=>`<button data-a="pick" data-k="${x}" aria-pressed="${x===k}" class="${x==='late'&&a.length?'red':''}"><b>${a.length}</b>${h}</button>`).join('')}</div>
+ <div class="tri">${Object.entries(A).map(([x,[h,a]])=>`<div class="grp ${x===k?'on':''}"><h3 class="${x==='late'&&a.length?'late':''}">${h} (${a.length})</h3>${a.map(pmCard).join('')||`<p class="dim">${E[x]}</p>`}</div>`).join('')}</div><div><button data-a="mail">راسل الفريق بالإيميل</button></div>${lists.length?`<div class="grp"><h3>الشيتات</h3><div class="cards">${[...lists].sort((p,q)=>(p.at||0)-(q.at||0)).map(l=>{const a=lItems(l),f=a.filter(free).length;return `<div class="card"><h3><button data-a="golist" data-t="${esc(l.team)}" data-k="${esc(l.id)}">${esc(l.title)}</button></h3><div class="meta"><div>${TEAMS[tk(l.team)]}</div><div class="dim">${a.length?sums(a):'فاضي'}</div>${f?`<div class="late">بدون مسؤول: ${f}</div>`:''}</div></div>`}).join('')}</div></div>`:''}`}
+const old=a=>a.length?`<details><summary>المكتملة (${a.length})</summary><div class="cards">${a.map(card).join('')}</div></details>`:'';
+const grp=(h,a,c='')=>a.length?`<div class="grp"><h3 class="${c}">${h} (${a.length})</h3><div class="cards">${a.map(card).join('')}</div></div>`:'';
+const chain=`<div class="chain">${TK.map(k=>`<span class="${k}">${TEAMS[k]}</span>`).join('')}</div>`;
+const put=(id,h)=>{const e=$(id);if(e._h!==h){e._h=h;e.innerHTML=h}};
+
+function vMine(){const m=me();
+ if(!got.members||!got.tasks)return'<p class="dim">جاري التحميل</p>';
+ if(!m)return'';
+ const a=tasks.filter(t=>t.owner===meId).sort(byDue),n=a.filter(t=>t.state!=='done');
+ const R=n.filter(t=>st(t)==='ready'),V=n.filter(t=>st(t)==='review'),W=n.filter(t=>st(t)==='wait'),D=a.filter(t=>t.state==='done');
+ return `<div><h2>هلا ${esc(m.name)}</h2>${a.length?`<p class="dim">خلصت ${D.length} من ${a.length} من مهامك</p>`:''}</div>${n.length?'':`<div class="empty"><p>${D.length?'خلصت كل مهامك، يعطيك العافية.':'ما عليك مهام للحين.'}${m.role==='member'?' إذا أضاف لك الدايركتر مهمة بتطلع هنا.':''}</p></div>`}
+ ${grp('مطلوبة منك الحين',R)}${grp('سلّمتها، تنتظر الاعتماد',V)}${grp('بعدين، تنتظر غيرك',W)}${old(D)}`}
+
+const tos=t=>(Array.isArray(t?.to)?t.to:t?.to?[t.to]:[]).filter(k=>TEAMS[k]&&k!==t.team);
+const incoming=k=>tasks.filter(t=>tos(t).includes(k)&&t.team!==k&&!kids(t).some(x=>x.team===k)).sort(byDue);
+const incBox=(a,k)=>a.length&&boss(k)?`<div class="grp"><h3>شغل بيوصلكم من فرق ثانية (${a.length})</h3><p class="dim">هذي المهام عند فرق ثانية، وإذا خلصوها يجي دور فريقكم. حدد من الحين مين بيكمّلها عندكم.</p><div class="cards">${a.map(t=>`<div class="card" data-id="${esc(t.id)}"><div class="dim">${t.state==='done'?`${TEAMS[tk(t.team)]} خلصوا:`:`${TEAMS[tk(t.team)]} شغالين على:`}</div><h3><button data-a="open">${esc(t.title)}</button></h3><div class="meta">${t.state==='done'?'<b>وصلتكم، والدور عليكم الحين</b>'+work(t):isLate(t)?`<span class="late">تأخروا عليكم، كان موعدها ${esc(when(t))}</span>`:'توصلكم: '+esc(when(t))}</div><div><button class="go" data-a="next" data-k="${k}">مين بيكمّلها عندنا؟</button></div></div>`).join('')}</div></div>`:'';
+
+let cM=null,cD='',cT='';
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,kd=k=>new Date(k+'T00:00'),fMon=F({month:'long',year:'numeric'});
+const dayName=k=>{const n=dd(new Date(),kd(k));return (n===0?'اليوم، ':n===1?'بكرة، ':n===-1?'أمس، ':'')+fDay.format(kd(k))};
+function vFlow(){if(!got.tasks||!got.members)return'<p class="dim">جاري التحميل</p>';
+ const now=key(new Date()),ev=evDate()?set.date:'',A=tasks.filter(t=>(!cT||t.team===cT)&&time(t)!==Infinity).sort(byDue),by={};A.forEach(t=>(by[t.due.slice(0,10)]??=[]).push(t));
+ if(!cD)cD=now;if(!cM)cM=new Date(kd(cD).getFullYear(),kd(cD).getMonth(),1);
+ const y=cM.getFullYear(),m=cM.getMonth(),N=new Date(y,m+1,0).getDate(),pad=cM.getDay(),mon=key(cM).slice(0,7),D=Array.from({length:N},(_,i)=>key(new Date(y,m,i+1)));
+ const cell=k=>{const a=by[k]||[],late=a.some(isLate);return `<div class="cd${k===now?' now':''}${k===cD?' sel':''}${k===ev?' ev':''}"><button data-a="cday" data-k="${k}" aria-pressed="${k===cD}" aria-label="${esc(fDay.format(kd(k)))}، ${a.length?'المهام: '+a.length:'بدون مهام'}"><b class="${late?'late':''}">${+k.slice(8)}</b>${k===ev?'<em>المعرض</em>':''}<span class="dots">${a.slice(0,4).map(t=>`<i class="${tk(t.team)}${t.state==='done'?' off':''}"></i>`).join('')}${a.length>4?'<u>+</u>':''}</span></button><div class="chips">${a.slice(0,3).map(t=>`<button class="${tk(t.team)}${t.state==='done'?' off':''}" data-id="${esc(t.id)}" data-a="open">${esc(t.title)}</button>`).join('')}${a.length>3?`<small>و${a.length-3} غيرها</small>`:''}</div></div>`};
+ const sel=cD.slice(0,7)===mon?cD:D[0],rest=D.filter(k=>k>sel&&by[k]),list=k=>`<div class="cards">${by[k].map(isTop(me())?pmCard:card).join('')}</div>`;
+ return `<div class="row sp"><h2>${fMon.format(cM)}</h2><div class="row"><button data-a="cmon" data-k="-1">السابق</button><button data-a="cmon" data-k="0">اليوم</button><button data-a="cmon" data-k="1">التالي</button></div></div>
+ <div class="leg">${TK.map(k=>`<button data-a="cteam" data-k="${k}" aria-pressed="${cT===k}" class="${cT===k?k:''}"><i class="${k}"></i>${TEAMS[k]}</button>`).join('')}</div>
+ <div class="cal"><div class="wk">${['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'].map(x=>`<span>${x.replace('ال','<s>ال</s>')}</span>`).join('')}</div><div class="gr">${'<div class="cd no"></div>'.repeat(pad)}${D.map(cell).join('')}${'<div class="cd no"></div>'.repeat((7-(pad+N)%7)%7)}</div></div>
+ <div class="grp" id="cday"><h3>${dayName(sel)}${sel===ev?' (يوم المعرض)':''}</h3>${by[sel]?list(sel):'<p class="dim">ما فيه مهام تتسلّم في هاليوم.</p>'}</div>
+ ${rest.length?`<div class="grp" style="gap:20px"><h2 style="font-size:20px">الأيام اللي بعده</h2>${rest.map(k=>`<div class="grp"><h3>${dayName(k)} (${by[k].length})</h3>${list(k)}</div>`).join('')}</div>`:''}`}
+
+function vTeams(){const a=tasks.filter(t=>t.team===team).sort(byDue),n=a.filter(t=>t.state!=='done'),M=members.filter(m=>m.team===team),ed=boss(team),P=pend.filter(m=>isTop(me())||m.team===team),TOP=members.filter(m=>m.team==='mgmt');
+ return [`${isTop(me())?`<div class="pick">${TK.map(k=>`<button data-a="team" data-k="${k}" aria-pressed="${k===team}" class="${k===team?k:''}"><b>${TEAMS[k]}</b><small>${esc(members.filter(m=>m.team===k&&m.role==='dir').map(m=>m.name).join('، ')||'بدون دايركتر')}</small>${boss(k)&&pend.some(p=>p.team===k)?`<small>طلبات: ${pend.filter(p=>p.team===k).length}</small>`:''}</button>`).join('')}</div>`:''}
+  <h2>${isTop(me())?"توزيع مهام "+TEAMS[team]:"توزيع مهام "+TEAMS[team]}</h2>
+ ${ed&&P.length?`<div class="grp"><h3>طلبات انضمام (${P.length})</h3>${P.map(p=>`<div class="card"><h3>${esc(p.name)}</h3><div class="dim" style="overflow-wrap:anywhere">${tname(p.team)} · طلب دور: ${ROLES[p.want]||ROLES.member}<br><bdi>${esc(p.email)}</bdi></div><div class="row"><button class="go" data-a="accept" data-k="${esc(p.id)}">${!isTop(me())&&p.want!=='member'?'اقبله كعضو':'اقبله'}</button><button data-a="reject" data-k="${esc(p.id)}">ارفض</button></div></div>`).join('')}</div>`:''}
+ ${ed?revBox(a.filter(t=>t.state==='review')):''}
+ ${incBox(incoming(team),team)}`,`${old(a.filter(t=>t.state==='done'))}<details><summary>أعضاء الفريق (${M.length})</summary>${TOP.length?`<p class="dim">رئاسة النادي: ${TOP.map(m=>isTop(me())?`<button class="txt" data-a="mem" data-k="${esc(m.id)}">${esc(m.name)}</button> (${ROLES[m.role]})`:`${esc(m.name)} (${ROLES[m.role]})`).join("، ")}</p>`:""}<div class="mem">${M.sort((x,y)=>(y.role!=='member')-(x.role!=='member')).map(m=>{const c=n.filter(t=>t.owner===m.id).length,h=`${esc(m.name)}${m.role!=='member'?' · '+ROLES[m.role]:''}${c?' · '+(c===1?'مهمة':c===2?'مهمتين':c+' مهام'):''}`;return ed?`<button data-a="mem" data-k="${esc(m.id)}">${h}</button>`:`<span class="st">${h}</span>`}).join('')}</div>${M.length?'':'<p class="dim">ما فيه أعضاء مسجلين للحين.</p>'}</details>`]}
+
+const LOGO='data:image/svg+xml;charset=utf-8,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='1036' height='1584' viewBox='0 0 1036 1584' version='1'>\n\t<path d='M448 16C446 16,443 17,442 18C440 19,439 20,438 20C437 20,431 27,429 31C424 42,424 41,424 150C424 215,425 253,426 256C428 266,437 276,445 279C450 280,460 280,460 279C460 278,461 278,463 278C468 278,478 264,481 253C481 251,482 204,482 150C482 42,482 43,477 32C472 21,460 14,448 16M588 25C577 28,570 35,567 44C566 47,566 89,566 240C566 366,566 433,565 434C564 435,563 437,563 438C562 439,560 444,558 448C556 452,553 456,553 457C552 457,550 460,548 462C541 471,522 488,512 494C501 500,494 503,485 506C481 507,478 509,476 509C474 510,473 510,462 512C452 514,427 513,425 511C425 510,424 510,423 510C417 510,393 491,391 484C390 483,389 482,389 482C388 482,388 481,388 480C388 479,388 478,387 478C386 478,386 473,387 473C388 473,394 472,400 472C406 472,412 472,412 471C413 471,417 470,421 470C440 468,458 463,478 454C480 453,484 451,485 451C498 445,519 428,526 418C527 416,529 414,530 413C531 411,532 410,532 409C532 409,532 408,533 408C533 408,534 407,534 406C535 405,536 403,536 402C538 399,540 396,541 390C542 388,543 386,543 386C544 385,544 383,544 382C544 380,544 378,545 377C548 372,546 344,543 338C542 337,542 336,542 335C542 334,538 325,537 324C537 324,534 321,532 318C527 312,522 307,521 307C521 307,520 306,519 306C517 304,505 298,503 298C502 298,501 298,501 297C500 295,476 294,472 295C470 295,466 296,463 296C460 296,457 296,456 297C456 298,454 298,452 298C451 298,449 298,448 299C448 300,447 300,445 300C443 300,442 300,442 301C441 302,440 302,439 302C438 302,436 302,435 303C434 304,432 304,431 305C430 306,428 306,428 306C427 306,424 307,422 308C420 309,417 310,415 311C413 312,412 313,412 313C412 314,411 314,411 314C410 314,407 315,405 316C403 317,399 319,397 321C389 325,385 328,374 336C369 341,363 345,363 344C362 344,362 288,362 211L362 79 359 73C349 50,319 50,309 73L306 79 306 259C306 390,306 440,307 442C312 453,317 460,322 462C323 463,324 464,324 468C325 474,326 479,327 482C327 483,328 486,329 488C330 493,332 497,337 508C350 535,378 559,406 567C408 568,411 569,412 569C415 570,418 571,431 572C439 573,466 572,475 570C478 569,482 569,484 568C486 568,488 567,489 567C489 566,490 566,491 566C496 566,511 560,531 550C536 547,555 534,557 532C558 531,560 529,562 528C569 522,590 502,594 495C597 491,599 488,600 487C602 484,614 465,614 463C614 463,614 462,615 462C616 462,616 461,616 460C616 456,617 456,641 456L662 456 662 468C662 475,663 483,664 485C671 504,686 520,704 525C706 526,710 527,712 527C716 528,730 528,734 527C740 525,741 524,749 521L756 517 759 519C762 521,775 535,815 573C840 598,843 601,853 600C856 600,860 599,862 597C870 594,880 582,880 575C880 574,880 573,881 572C882 572,882 548,882 503C882 429,882 424,877 417C874 412,867 406,863 406C862 406,861 406,860 405C859 404,848 404,842 406C838 407,830 413,828 417C824 424,824 427,824 464C824 488,824 501,823 501C823 501,816 495,809 488L796 475 796 426C795 399,795 376,795 374C793 368,785 361,776 357C765 353,749 359,743 369C738 376,738 380,738 430L738 477 735 479C729 484,722 482,722 475C722 474,722 436,722 392C721 307,721 307,717 297C711 284,697 277,686 281C678 284,670 292,667 301C666 303,665 307,665 308C664 310,664 331,664 356L664 400 655 400C650 399,641 399,635 398L624 398 624 224C624 100,624 49,623 46C618 30,603 21,588 25M682 85C673 88,668 92,663 99C659 106,657 117,659 122C659 123,661 125,661 127C662 129,664 132,666 133C669 136,670 137,686 145C716 160,742 182,762 207C766 212,769 216,769 216C770 217,771 219,776 226C781 234,786 244,791 256C792 258,794 262,795 264C795 265,797 270,798 274C799 277,801 281,801 282C801 284,802 287,803 290C804 294,805 298,805 299C806 300,806 302,806 304C806 313,814 324,822 329C828 332,829 332,837 332C850 332,857 328,862 319C865 313,864 297,858 277C856 269,855 265,854 263C854 262,853 260,853 258C853 257,851 254,850 250C846 240,845 237,837 221C832 210,827 201,824 197C823 195,822 194,822 194C822 193,817 185,812 179C801 164,795 157,780 143C771 133,760 123,752 118C750 117,748 115,748 115C747 114,732 104,731 104C731 104,729 103,727 101C724 100,721 98,720 97C718 96,716 95,716 95C715 94,711 92,710 92C709 92,708 92,708 91C708 90,707 90,707 90C706 90,703 89,701 88C693 84,687 83,682 85M228 123C227 124,225 124,224 124C218 124,204 141,204 148C204 149,204 150,203 150C202 151,202 154,202 158C202 163,202 166,203 166C204 167,204 168,204 170C204 171,204 173,205 174C205 175,206 177,207 178C215 195,241 201,258 191C264 187,268 181,273 170C274 166,274 149,273 148C272 148,272 147,272 146C272 144,268 136,266 134C261 129,256 125,253 124C252 124,249 123,248 123C245 122,230 122,228 123M225 232C219 235,214 240,212 246C210 250,210 254,210 360L210 471 207 475C203 479,185 497,183 498C182 498,182 462,182 411C182 348,182 323,181 320C177 308,171 303,159 299C155 298,140 299,140 301C140 302,139 302,139 302C137 302,129 310,127 313C127 314,126 317,125 318C124 322,124 572,125 572C126 573,126 574,126 575C126 580,135 591,142 594C144 595,146 597,147 597C150 599,158 598,163 596C166 594,174 588,190 572C202 559,224 539,237 526C254 509,262 501,264 497L266 493 266 371C266 233,267 246,259 238C251 230,235 227,225 232M471 354C459 356,458 356,457 357C457 358,456 358,455 358C453 358,450 359,443 363C442 364,440 364,440 364C439 364,438 364,438 365C438 365,436 366,434 367C426 371,411 381,402 388C393 396,383 411,384 414C385 416,414 415,418 413C419 412,422 412,424 412C426 412,428 412,428 411C429 411,430 410,432 410C453 406,477 390,485 375C491 361,491 358,485 354C481 352,481 352,471 354M617 534C610 542,608 548,608 555C608 574,627 584,642 572C646 569,648 569,648 571C648 574,654 581,658 583C669 590,682 584,687 570C688 566,688 550,687 550C686 550,686 549,686 548C686 543,678 532,673 529C671 528,661 532,661 534C661 535,663 536,665 538C667 539,670 542,673 546C679 556,677 572,669 574C664 576,656 566,656 558C656 555,655 553,653 549C649 543,649 543,647 547C646 549,645 550,645 550C644 550,644 550,644 551C644 553,637 562,634 564C623 571,615 558,622 545C625 541,625 540,624 535C622 527,622 527,617 534M245 571C243 572,240 573,238 573C235 574,233 575,233 575C232 576,231 576,230 576C224 576,204 589,192 600C185 608,172 625,172 628C172 629,172 630,171 630C169 631,160 654,160 659C160 660,160 661,159 662C157 664,157 677,156 766C156 871,156 868,163 875C172 883,178 884,194 884C209 884,217 882,225 874C229 870,230 869,230 865C231 862,231 818,231 767C231 694,232 674,233 673C233 672,234 671,234 669C234 668,234 667,235 666C236 666,236 665,236 664C236 664,237 662,237 661C238 660,240 658,242 655C246 650,252 647,260 645C265 644,267 644,268 645C269 645,270 646,271 646C278 646,288 656,290 666C292 672,292 1008,291 1008C290 1008,289 1007,284 1005C283 1004,278 1002,274 1000C268 997,255 989,254 987C254 987,252 985,250 984C241 978,225 962,218 952C212 944,203 936,200 936C199 936,198 935,197 935C196 934,193 934,186 934C177 934,176 934,170 937C157 943,150 952,147 964C145 970,147 977,151 986C159 1001,184 1028,204 1043C215 1051,221 1055,224 1057C225 1058,229 1060,232 1062C235 1064,240 1067,244 1069C256 1074,263 1078,268 1079C270 1080,272 1081,272 1081C273 1081,276 1082,278 1083C280 1084,283 1085,283 1085C284 1086,286 1086,287 1086C289 1086,290 1086,290 1087C291 1088,293 1088,295 1088C297 1088,299 1088,299 1089C301 1091,335 1095,336 1093C337 1093,338 1092,340 1092C348 1092,362 1082,365 1073C367 1068,366 667,364 658C364 655,363 650,362 648C361 646,361 642,360 640C360 638,359 637,359 636C358 636,358 635,358 634C358 632,356 628,353 622C352 620,351 618,350 617C346 610,331 594,321 587C316 584,300 576,298 576C297 576,296 576,296 575C295 574,294 574,292 574C291 574,289 574,288 573C286 571,251 569,245 571M638 604C626 605,620 606,620 607C620 607,618 608,615 609C613 610,608 611,605 613C601 615,598 616,598 616C597 616,593 618,589 621C585 624,581 627,580 627C574 631,552 656,550 662C550 663,549 664,549 664C548 665,540 681,539 684C537 690,536 694,536 696C536 697,536 698,535 698C533 700,531 721,532 760C532 793,532 802,535 815C538 829,540 835,541 839C543 844,544 846,545 850C549 863,567 897,574 903C575 904,577 906,578 908C583 914,597 928,601 931C603 932,604 933,604 933C604 934,604 934,605 934C605 934,609 936,614 939C618 942,623 944,623 944C624 944,625 944,626 945C626 946,627 946,628 946C630 946,631 946,631 947C632 948,641 950,644 950C646 950,647 951,647 952C647 953,638 964,629 972C625 975,621 978,621 979C616 983,599 995,593 998C590 1001,586 1003,586 1003C586 1003,583 1005,580 1006C577 1008,573 1010,572 1011C567 1013,565 1014,564 1014C563 1014,561 1015,559 1016C556 1017,554 1018,553 1018C552 1018,551 1018,550 1019C550 1020,549 1020,547 1020C545 1020,544 1020,544 1021C543 1021,542 1022,540 1022C538 1023,534 1023,532 1024C518 1027,496 1028,482 1026C475 1025,468 1025,466 1024C464 1024,461 1023,461 1023C460 1022,459 1022,457 1022C456 1022,454 1022,453 1021C452 1021,448 1020,446 1019C444 1018,440 1017,439 1017C435 1015,420 1015,415 1018C409 1021,402 1028,400 1034C399 1036,397 1039,397 1040C395 1043,395 1062,397 1065C397 1066,399 1069,399 1071C403 1079,415 1087,426 1091C429 1092,431 1093,432 1093C435 1094,442 1096,446 1097C447 1097,451 1098,453 1098C471 1102,523 1104,525 1101C525 1100,528 1100,532 1100C536 1100,539 1100,540 1099C540 1098,542 1098,543 1098C545 1098,548 1098,550 1097C565 1093,569 1092,572 1091C573 1090,575 1090,578 1089C591 1085,610 1076,630 1064C632 1062,635 1061,636 1060C637 1060,638 1059,638 1059C638 1058,639 1058,639 1058C640 1058,641 1057,643 1056C644 1055,648 1052,651 1050C671 1036,702 1005,718 984C719 982,721 980,721 980C721 980,724 977,726 973C728 969,731 966,731 966C732 965,738 956,738 955C738 955,739 954,740 952C743 947,748 938,748 936C748 935,748 934,749 934C751 932,752 723,750 710C749 705,749 699,748 697C748 695,747 692,747 692C746 691,746 689,746 687C746 686,746 684,745 684C744 683,744 682,744 680C744 679,744 677,743 676C743 676,742 673,741 671C739 663,730 647,723 638C712 624,702 616,684 609C683 608,681 607,680 607C679 606,677 606,675 606C674 606,672 606,671 605C669 604,648 603,638 604M443 606C434 607,429 609,427 611C426 612,424 613,423 615C421 616,419 619,418 622C417 624,415 627,415 628C414 629,414 705,414 797C414 963,414 964,416 969C421 982,434 990,452 990C461 990,472 987,476 983C477 983,478 982,479 982C481 982,488 970,489 966C489 963,489 885,489 794L488 626 486 622C483 617,476 610,474 610C474 610,472 609,470 608C467 607,453 604,451 604C450 604,447 605,443 606M831 629C830 630,827 631,825 632C820 634,813 641,811 646C806 655,806 658,806 684C810 871,810 901,803 928C802 932,799 940,795 955C794 957,793 958,793 958C792 958,792 959,792 960C792 961,792 962,791 962C791 963,788 967,786 972C783 977,780 984,778 986C776 989,775 992,774 993C773 996,760 1015,759 1016C758 1016,758 1017,758 1017C758 1018,757 1020,755 1021C754 1023,753 1025,753 1025C753 1026,752 1026,752 1027C751 1028,748 1032,745 1037C723 1067,683 1105,650 1126C647 1128,624 1140,622 1141C617 1143,609 1146,608 1147C607 1148,605 1148,604 1148C603 1148,602 1148,602 1149C601 1150,600 1150,599 1150C598 1150,596 1150,595 1151C592 1153,588 1154,585 1155C583 1155,580 1156,578 1156C562 1160,556 1160,529 1162C504 1164,478 1162,458 1158C456 1157,452 1157,450 1156C448 1156,446 1155,444 1155C443 1155,441 1154,439 1154C437 1153,434 1153,432 1152C430 1152,429 1151,428 1151C428 1150,427 1150,426 1150C424 1150,423 1150,422 1149C422 1148,421 1148,419 1148C417 1148,416 1148,416 1147C415 1146,414 1146,413 1146C412 1146,409 1145,407 1144C404 1143,402 1142,401 1142C401 1142,399 1142,398 1141C397 1141,391 1137,384 1134C376 1130,369 1126,366 1125C364 1123,361 1122,358 1121C356 1120,353 1119,352 1119C347 1117,338 1118,331 1121C325 1124,317 1133,313 1141C310 1148,310 1149,310 1158C310 1163,310 1168,311 1169C311 1171,313 1173,313 1175C315 1179,324 1187,330 1190C341 1196,366 1208,373 1211C374 1212,376 1212,377 1213C378 1213,381 1214,384 1215C386 1216,388 1217,388 1217C389 1218,390 1218,392 1218C393 1218,394 1218,394 1219C395 1220,396 1220,398 1220C400 1220,401 1220,401 1221C402 1221,403 1222,405 1222C411 1223,414 1224,416 1225C418 1225,420 1226,422 1226C429 1228,435 1229,438 1230C441 1230,443 1231,444 1231C446 1231,449 1232,452 1232C456 1233,463 1234,469 1234C490 1236,566 1236,572 1233C573 1233,576 1232,578 1232C580 1231,585 1231,588 1230C591 1230,593 1229,594 1229C594 1228,595 1228,597 1228C598 1228,603 1227,606 1226C610 1225,614 1223,616 1223C622 1221,628 1219,632 1217C633 1216,634 1216,635 1216C638 1216,677 1197,681 1194C682 1193,684 1192,686 1191C688 1190,692 1187,694 1185C697 1184,699 1182,700 1182C700 1182,703 1180,706 1178C712 1174,713 1173,727 1162C732 1158,737 1154,740 1152C742 1149,748 1143,754 1138C759 1134,767 1126,772 1121C776 1116,781 1110,783 1109C784 1107,787 1104,788 1102C789 1100,792 1097,793 1096C796 1093,804 1082,812 1071C815 1067,818 1064,818 1063C821 1059,834 1040,834 1039C834 1038,834 1038,835 1038C836 1038,836 1038,836 1037C836 1036,838 1033,840 1030C842 1027,845 1022,846 1020C847 1017,849 1014,849 1014C850 1013,852 1009,852 1008C852 1007,852 1006,853 1006C854 1006,854 1005,854 1005C854 1003,856 998,857 998C858 998,858 997,858 996C858 996,858 994,859 993C861 990,870 967,870 965C870 965,870 963,871 962C871 961,872 958,873 956C874 954,875 951,875 950C875 948,876 946,876 944C877 942,877 938,878 936C882 914,883 890,883 826C883 774,882 677,880 662C879 645,871 635,854 629C849 628,834 628,831 629M644 677C643 678,641 678,639 678C637 678,636 678,636 679C636 679,635 680,633 681C626 684,615 697,610 708C606 718,606 719,606 758C607 795,607 806,609 806C610 806,610 807,610 808C610 810,610 812,611 813C611 814,612 817,613 820C615 825,623 845,625 846C625 846,626 848,627 850C634 861,649 874,661 877C663 878,667 879,669 879C677 881,676 889,676 791C676 742,676 702,675 701C675 700,673 697,672 694C668 685,662 680,651 677C646 676,646 676,644 677M41 833C40 833,38 834,36 835C27 839,20 846,17 855C15 864,16 904,20 929C21 933,22 939,22 942C22 946,23 951,24 954C25 959,27 967,28 972C28 974,29 976,29 978C29 979,30 981,30 983C31 985,31 988,32 990C32 992,33 993,33 994C34 994,34 995,34 997C34 999,34 1000,35 1000C36 1001,36 1002,36 1004C36 1006,36 1007,37 1008C38 1008,38 1009,38 1010C38 1011,38 1013,39 1014C39 1015,41 1019,42 1022C44 1029,47 1037,49 1043C51 1048,52 1050,53 1052C54 1054,55 1058,60 1069C67 1083,74 1098,81 1109C86 1118,87 1120,89 1123C89 1125,91 1126,91 1126C92 1126,92 1126,92 1127C92 1128,96 1135,101 1142C105 1148,119 1167,122 1171C124 1173,127 1177,130 1181C143 1197,170 1225,191 1243C213 1262,250 1289,258 1292C259 1292,260 1293,260 1293C260 1294,260 1294,261 1294C261 1294,265 1296,270 1299C274 1301,279 1304,281 1305C283 1306,284 1307,284 1307C284 1308,285 1308,286 1308C287 1308,288 1308,288 1309C288 1310,289 1310,289 1310C290 1310,297 1313,304 1317C312 1321,319 1324,319 1324C320 1324,322 1325,325 1326C327 1327,329 1328,330 1328C331 1328,332 1328,333 1329C336 1330,339 1332,344 1333C346 1334,348 1335,348 1335C348 1335,351 1336,353 1337C358 1338,359 1339,364 1341C366 1341,368 1342,369 1342C370 1342,372 1342,373 1343C374 1343,377 1344,379 1345C381 1346,384 1347,386 1347C387 1347,389 1348,390 1348C392 1349,394 1349,396 1350C397 1350,399 1351,400 1351C402 1351,404 1352,406 1352C408 1353,412 1354,414 1354C432 1358,443 1359,467 1362C473 1363,478 1364,479 1364C481 1365,481 1370,481 1457C481 1555,481 1554,486 1560C492 1567,495 1568,519 1568C532 1568,540 1568,540 1567C540 1566,541 1566,541 1566C544 1566,551 1559,553 1555C554 1552,554 1538,554 1458C554 1394,554 1364,555 1363C556 1363,561 1362,567 1362C573 1361,582 1361,586 1360C589 1359,595 1359,597 1358C599 1358,602 1357,604 1357C605 1357,607 1356,610 1356C613 1355,618 1354,628 1352C631 1351,635 1351,637 1350C639 1350,641 1349,642 1349C642 1348,643 1348,645 1348C647 1348,653 1346,656 1345C657 1344,659 1344,660 1344C662 1344,663 1344,664 1343C664 1342,665 1342,666 1342C668 1342,669 1342,670 1341C670 1340,671 1340,672 1340C674 1340,675 1340,676 1339C676 1338,677 1338,678 1338C680 1338,681 1338,682 1337C682 1337,684 1336,686 1335C689 1334,691 1333,692 1333C694 1333,697 1331,699 1331C701 1330,705 1328,707 1327C709 1327,712 1325,714 1324C732 1317,763 1301,770 1296C772 1295,773 1294,773 1294C774 1294,777 1292,781 1289C785 1286,789 1284,789 1284C790 1284,800 1277,807 1272C833 1253,852 1237,871 1218C877 1212,885 1203,889 1199C893 1194,897 1190,897 1190C898 1189,912 1172,917 1166C920 1162,923 1158,923 1158C924 1157,925 1155,926 1154C927 1152,930 1147,934 1142C937 1137,940 1133,940 1133C940 1132,942 1130,944 1126C946 1123,948 1120,948 1119C948 1119,948 1118,949 1118C950 1118,950 1118,950 1117C950 1116,951 1114,953 1112C954 1109,957 1105,959 1101C969 1081,978 1063,978 1061C978 1061,979 1059,979 1057C982 1052,985 1045,985 1044C985 1044,986 1042,987 1040C989 1035,990 1033,991 1028C992 1024,994 1021,995 1018C996 1017,996 1015,996 1014C996 1012,996 1011,997 1011C997 1010,998 1009,998 1007C999 1002,1002 991,1003 990C1004 989,1004 987,1004 985C1004 983,1004 982,1005 982C1005 981,1006 979,1006 977C1007 974,1007 970,1008 968C1010 959,1011 954,1012 948C1013 945,1013 939,1014 935C1018 907,1020 866,1018 857C1016 846,1006 837,994 833C987 831,968 832,965 835C965 836,964 836,963 836C960 836,951 846,948 851C945 857,945 860,944 882C942 918,938 947,930 974C929 976,929 979,928 981C928 983,927 984,927 985C926 985,926 986,926 987C926 988,926 990,925 991C925 992,924 994,923 996C922 999,921 1001,921 1002C921 1004,920 1007,919 1009C918 1012,917 1014,917 1014C916 1014,916 1015,916 1016C916 1016,916 1018,915 1019C913 1022,910 1030,910 1031C910 1032,905 1043,898 1056C893 1065,889 1074,885 1079C884 1082,882 1084,882 1085C882 1086,882 1086,881 1086C881 1086,880 1087,880 1088C879 1090,876 1095,875 1096C875 1096,874 1098,873 1100C870 1103,855 1124,849 1131C841 1141,831 1152,817 1166C804 1179,796 1186,780 1199C775 1204,736 1229,730 1233C720 1238,717 1240,716 1241C715 1242,711 1244,710 1244C709 1244,708 1244,708 1245C708 1246,707 1246,707 1246C706 1246,704 1247,702 1248C697 1251,695 1252,692 1253C691 1253,687 1255,685 1256C682 1257,680 1258,680 1258C679 1258,677 1259,674 1260C672 1261,669 1263,668 1263C665 1264,649 1269,643 1271C641 1272,638 1273,636 1273C633 1275,610 1280,607 1280C605 1280,604 1280,604 1281C603 1281,601 1282,599 1282C596 1283,592 1283,588 1284C584 1285,579 1286,576 1286C563 1288,540 1289,516 1289C480 1289,459 1287,425 1280C423 1279,419 1279,417 1278C415 1278,413 1277,412 1277C412 1276,411 1276,409 1276C407 1276,406 1276,406 1275C405 1274,404 1274,403 1274C401 1274,395 1272,392 1271C391 1270,389 1270,388 1270C387 1270,386 1270,386 1269C385 1268,384 1268,383 1268C381 1268,380 1268,379 1267C379 1267,376 1266,374 1265C372 1264,368 1263,366 1262C363 1261,360 1260,358 1259C355 1258,353 1257,353 1257C352 1256,351 1256,350 1256C349 1256,348 1256,348 1255C348 1254,347 1254,347 1254C345 1254,311 1237,303 1232C294 1227,283 1220,281 1218C280 1217,278 1216,277 1216C277 1216,276 1216,276 1215C276 1215,273 1212,269 1210C265 1208,262 1205,261 1204C260 1204,258 1202,256 1200C254 1199,252 1197,251 1196C250 1196,248 1194,246 1192C234 1183,207 1157,194 1141C179 1124,152 1086,152 1083C152 1083,151 1082,150 1080C147 1075,143 1069,136 1054C129 1040,127 1037,124 1028C123 1026,121 1022,120 1020C119 1017,118 1015,118 1014C118 1014,117 1010,115 1006C114 1002,112 996,111 994C110 992,109 989,109 988C108 987,108 985,108 984C108 984,108 982,107 981C107 980,106 977,105 974C104 970,103 967,103 966C103 966,102 964,102 962C100 954,100 951,99 950C99 948,98 946,98 944C97 941,97 937,96 934C93 914,91 896,90 876C90 862,89 857,86 850C84 847,76 838,75 838C74 838,73 837,71 836C65 832,46 830,41 833' stroke='none' fill='#fff' fill-rule='evenodd'/>\n</svg>");
+document.querySelectorAll('.lamp').forEach(e=>['off','lit'].forEach(c=>{const x=document.createElement(LOGO?'img':'span');x.className=c;if(LOGO){x.src=LOGO;x.alt=''}else{x.textContent='رواد سلطان';x.ariaHidden='true'}e.append(x)}));
+let lampTry=null;
+function glow(){const e=evDate();if(!e)return 0;const a=/^\d{4}-\d\d-\d\d$/.test(set.start||'')?new Date(set.start+'T00:00'):new Date(e.getTime()-45*864e5),n=Math.max(1,dd(a,e));return Math.min(1,Math.max(0,dd(a,new Date())/n))}
+function lamp(){const p=lampTry??glow();document.querySelectorAll('.lamp').forEach(e=>e.style.setProperty('--p',p.toFixed(3)));if(lampTry===null)$('lp').value=Math.round(p*100)}
+$('lp').oninput=e=>{lampTry=e.target.value/100;lamp()};
+function head(){lamp();const m=me(),e=evDate(),n=tasks.filter(t=>t.state!=='done');
+ $('ttl').textContent=set.name||'معرض الإعلام';
+ $('who').textContent=m?m.name:'حسابي';
+ const x=e?dd(new Date(),e):null;
+ $('left').textContent=!got.settings?'جاري التحميل':[x===null?'ما تحدد يوم المعرض للحين':x>0?'باقي '+days(x)+' على المعرض':x===0?'اليوم المعرض':'انتهى المعرض',tasks.length?`خلص ${tasks.length-n.length} من ${tasks.length}`:''].filter(Boolean).join(' · ');
+}
+
+const TABS={top:[['all','المشروع'],['flow','خط السير'],['teams','الدايركترز']],dir:[['teams','توزيع المهام'],['flow','خط السير'],['mine','مهامي']],member:[['mine','مهامي']]};
+function render(){const m=me(),L=TABS[isTop(m)?'top':m?.role==='dir'?'dir':'member'],h=location.hash.slice(1);
+ view=L.some(x=>x[0]===h)?h:L[0][0];if(m&&!isTop(m))team=tk(m.team);
+ put('tabs',L.map(([k,n])=>`<a href="#${k}"${k===view?' aria-current="page"':''}>${n}</a>`).join(''));document.querySelector('nav').hidden=L.length<2;
+ document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+view);head();
+ if(view==='all')put('v-all',vAll());if(view==='mine'){put('m-a',vMine());if(!document.activeElement?.matches('#m-l select'))put('m-l',myLists())};if(view==='flow')put('v-flow',vFlow());if(view==='teams'){const[a,b]=vTeams();put('t-a',a);put('t-b',b);tabs();sheet();listView()}
+ if(dlg?.kind==='detail'&&$('dlg').open)T(dlg.id)?detail(dlg.id):shut()}
+const route=render;
+
+const shut=()=>{dlg=null;$('dlg').close()};
+function show(d,h){dlg=d;const e=$('dlg');if(e._h!==h||!e.open){e._h=h;e.innerHTML=h}if(!e.open)e.showModal()}
+const opts=(o,v)=>o.map(([a,b])=>`<option value="${esc(a)}"${a===v?' selected':''}>${esc(b)}</option>`).join('');
+const top_=h=>`<div class="row sp"><h2>${h}</h2><button type="button" data-a="shut">إغلاق</button></div>`;
+const TO=TK.map(k=>[k,TEAMS[k]]);
+
+const embed=u=>{let m;if((m=u.match(/^https:\/\/drive\.google\.com\/(?:file\/d\/|open\?(?:.*&)?id=)([\w-]+)/)))return'https://drive.google.com/file/d/'+m[1]+'/preview';if((m=u.match(/^https:\/\/docs\.google\.com\/(document|presentation|spreadsheets)\/d\/([\w-]+)/)))return`https://docs.google.com/${m[1]}/d/${m[2]}/preview`;if((m=u.match(/^https:\/\/(?:(?:www|m)\.youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/)|youtu\.be\/)([\w-]{6,})/)))return'https://www.youtube-nocookie.com/embed/'+m[1];return''};
+const work=d=>{const u=/^https:\/\//.test(d.work||'')?d.work:'';return`${u?`<div>${embed(u)?`<button type="button" data-a="see" data-u="${esc(u)}" data-n="${esc(d.title)}">شف الشغل</button>`:`<a class="lk" href="${esc(u)}" target="_blank" rel="noopener">افتح الشغل</a>`}</div>`:''}${d.workNote?`<div class="dim" style="overflow-wrap:anywhere">ملاحظة ${esc(own(d))}: ${esc(d.workNote)}</div>`:''}`};
+function see(u,n){show({kind:'see'},`<form>${top_(esc(n))}<iframe src="${esc(embed(u))}" title="${esc(n)}" allow="fullscreen; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="hint">إذا ما طلع لك، غالبًا صاحب الملف ما فتح المشاركة.</p><div class="row"><a class="lk" href="${esc(u)}" target="_blank" rel="noopener">افتحه بصفحة ثانية</a></div></form>`)}
+const revBox=a=>a.length?`<div class="grp"><h3>تنتظر اعتمادك (${a.length})</h3><p class="dim">شف الشغل. إذا تمام اعتمده ويروح للفريق اللي بعدكم، وإذا يحتاج تعديل رجّعه.</p><div class="cards">${a.map(t=>`<div class="card" data-id="${esc(t.id)}"><h3><button data-a="open">${esc(t.title)}</button></h3><div class="meta">سلّمها: <b>${esc(own(t))}</b>${tos(t).length?`<div class="dim">بعدها تروح إلى ${tos(t).map(k=>TEAMS[k]).join('، ')}</div>`:''}</div>${t.work||t.workNote?work(t):'<div class="dim">سلّمها بدون رابط ولا ملاحظة.</div>'}<div class="row"><button class="go" data-a="okay">اعتمدها</button><button data-a="back">رجّعها للتعديل</button></div></div>`).join('')}</div></div>`:'';
+function backForm(t){show({kind:'back',id:t.id},`<form id="bf">${top_('ترجيع للتعديل')}<p><b>${esc(t.title)}</b> ترجع إلى ${esc(own(t))}.</p><label class="f">وش المطلوب يتعدّل؟<textarea id="b-n" rows="3" maxlength="500" required></textarea></label><button class="go">رجّعها</button></form>`)}
+function detail(id){const t=T(id);if(!t)return;const s=st(t),k=kids(t),c=canDo(t),line=(d)=>`<div><button type="button" class="txt" data-a="jump" data-id="${esc(d.id)}">${esc(d.title)}</button> <span class="${isLate(d)?'late':'dim'}">${TEAMS[tk(d.team)]}، ${d.state==='done'?'تمت':esc(when(d))}</span>${work(d)}</div>`;
+ const u=/^https:\/\//.test(t.link||'')?t.link:'';
+ show({kind:'detail',id},`<form data-id="${esc(id)}">${top_(esc(t.title))}<div class="row">${tag(t.team)}<span class="st">${s==='review'?ST.review:isLate(t)?LATE:ST[s]}</span></div>
+ <div><div>المسؤول: <b>${esc(own(t))}</b></div><div class="${isLate(t)?'late':''}">الموعد: ${esc(when(t))}</div>${t.moved?.from?`<div class="dim">تغيّر الموعد، كان ${esc(when({due:t.moved.from}))}${t.moved.by?' (غيّره '+esc(t.moved.by)+')':''}</div>`:''}${t.output?`<div>العمل: ${esc(t.output)}</div>`:''}</div>
+ ${t.note?`<p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(t.note)}</p>`:''}${u?`<p><a href="${esc(u)}" target="_blank" rel="noopener" style="color:inherit">افتح رابط الملف</a></p>`:''}
+ ${t.work||t.workNote?`<div><h3>التسليم</h3>${work(t)}</div>`:''}
+ ${deps(t).length?`<div><h3>تنتظر من</h3>${deps(t).map(line).join('')}</div>`:''}
+ ${k.length?`<div><h3>تنتظرها</h3>${k.map(line).join('')}</div>`:''}${(w=>w.length?`<div><h3>بعدها تروح إلى</h3>${w.map(x=>`<div>${TEAMS[x]} <span class="dim">(ما حددوا مين بيكمّلها)</span></div>`).join('')}</div>`:'')(tos(t).filter(x=>!k.some(y=>y.team===x)))}
+ <div class="row">${c&&s==='ready'?`<button type="button" class="${t.owner===meId?'go':''}" data-a="done">${t.owner===meId?'خلصت':mem(t.owner)?'سجّلها منجزة بدل '+esc(own(t)):'سجّلها منجزة'}</button>`:''}${s==='review'&&boss(t.team)?'<button type="button" class="go" data-a="okay">اعتمدها</button><button type="button" data-a="back">رجّعها للتعديل</button>':s==='review'&&c?'<button type="button" data-a="reopen">اسحبها وعدّل</button>':''}${boss(t.team)&&s==='done'?'<button type="button" data-a="reopen">أرجعها مفتوحة</button>':''}${s==='done'?'':isTop(me())?tell(t):'<button type="button" data-a="copy">انسخ تذكير</button>'}${boss(t.team)?'<button type="button" data-a="edit">عدّل</button>':''}</div></form>`)}
+
+function taskForm(v,id){const m=me();if(!m)return who();const pm=isTop(m),k=pm?tk(v.team||team):m.team,x=id&&T(id);
+ const bad=new Set;const down=t=>{if(!bad.has(t.id)){bad.add(t.id);kids(t).forEach(down)}};if(x)down(x);
+ const a=v.after||[],c=[...new Set([...a.map(T).filter(Boolean),...incoming(k).filter(t=>!bad.has(t.id))])];
+ const outs=[...new Set(tasks.map(t=>(t.output||'').trim()).filter(Boolean))];
+ show({kind:'task',id},`<form id="tf">${top_(id?'تعديل المهمة':v.after?'دور فريقكم':'مهمة جديدة')}
+ ${!id&&v.after?`<p>بعد ما يخلص ${TEAMS[tk(T(v.after[0])?.team)]}: <b>${esc(T(v.after[0])?.title)}</b><br><span class="dim">توصلكم: ${esc(when(T(v.after[0])||{}))}</span></p>`:''}
+ <label class="f">${!id&&v.after?'وش بيسوي فريقكم فيها؟':'وش المطلوب؟'}<input id="f-title" required maxlength="120" value="${esc(v.title)}"></label>
+ ${pm?`<label class="f">الفريق<select id="f-team">${opts(TO,k)}</select></label>`:`<input type="hidden" id="f-team" value="${k}"><p>الفريق: <b>${TEAMS[k]}</b></p>`}
+ <label class="f">المسؤول<select id="f-owner"></select></label>
+ <label class="f">موعد التسليم<input id="f-due" type="datetime-local" required value="${esc(v.due)}"></label>
+ ${c.length?`<fieldset${!id&&c.length<2?' hidden':''}><legend>وش لازم يخلص قبلها؟</legend><p class="hint">إذا تنتظرون أكثر من فريق، اختاروهم كلهم.</p><div class="deps">${c.map(t=>`<label><input type="checkbox" name="after" value="${esc(t.id)}"${a.includes(t.id)?' checked':''}><span>${esc(t.title)} <span class="dim">${TEAMS[tk(t.team)]}، ${esc(when(t))}</span></span></label>`).join('')}</div></fieldset>`:''}
+ <details ${id&&(v.output||tos(v).length||v.note)?'open':''}><summary>مرتبطة بفريق ثاني؟ أو فيها تفاصيل؟</summary><div style="display:grid;gap:16px">
+ <fieldset><legend>بعدها تروح لأي فرق؟</legend><p class="hint">تقدر تختار أكثر من فريق.</p><div class="deps">${TO.map(([x,n])=>`<label data-t="${x}"${x===k?' hidden':''}><input type="checkbox" name="to" value="${x}"${tos(v).includes(x)?' checked':''}><span>${n}</span></label>`).join('')}</div></fieldset>
+ <label class="f">تابعة لأي عمل؟ <small>اختياري. نفس الاسم يجمع المهام في خط السير، مثل: بروشور المعرض</small><input id="f-output" list="outs" maxlength="60" value="${esc(v.output)}"><datalist id="outs">${outs.map(o=>`<option value="${esc(o)}">`).join('')}</datalist></label>
+ 
+ <label class="f">تفاصيل <small>اختياري</small><textarea id="f-note" rows="3" maxlength="1500">${esc(v.note)}</textarea></label>
+ </div></details>
+ <p class="err" id="warn"></p>
+ <div class="row"><button class="go">${id?'احفظ التعديل':'أرسلها للعضو'}</button>${id?'<button type="button" data-a="del">احذف المهمة</button>':''}</div></form>`);
+ owners(v.owner);warn()}
+let sn=0,shTeam='';const late1=new WeakMap;
+const memO=v=>opts([['','اختر العضو'],...members.filter(m=>m.team===team||(isTop(m)&&m.id===v)).map(m=>[m.id,m.name])],v||'');
+const chipH=e=>{const a=(e.dataset.to||'').split(',');return TO.filter(([k])=>k!==team).map(([k,n])=>`<button type="button" data-a="to" data-k="${k}" aria-pressed="${a.includes(k)}" class="${a.includes(k)?k:''}">${n}</button>`).join('')};
+function newRow(t){const e=document.createElement('tr'),n=++sn;e.dataset.r=t?t.id:'';e.innerHTML=`<td><input id="s-t${n}" aria-label="المهمة" maxlength="120" placeholder="اكتب المهمة"></td><td><select id="s-o${n}" aria-label="العضو"></select></td><td><input id="s-d${n}" aria-label="الموعد" type="datetime-local"></td><td class="tos"></td><td class="sst"></td>`;return e}
+const cells=e=>[...e.querySelectorAll('input,select')];
+const put_=(c,h)=>{if(c._h!==h){c._h=h;c.innerHTML=h}};
+function fill(e){const t=T(e.dataset.r),[a,o,d]=cells(e),A=document.activeElement,busy=late1.has(e);
+ const so=(x,h)=>{if(x!==A&&x._h!==h){const v=x.value;x._h=h;x.innerHTML=h;if(!t&&v)x.value=v}};so(o,memO(t?.owner));if(t&&!e.dataset.tp)e.dataset.to=tos(t).join(',');put_(e.querySelector('.tos'),chipH(e));
+ if(t&&!busy){if(a!==A)a.value=t.title;if(d!==A)d.value=t.due;if(o!==A)o.value=mem(t.owner)?t.owner:'';}
+ const c=e.lastElementChild,k=t?deps(t).find(x=>x.state!=='done'&&time(x)>=time(t)):0;let h='';
+ if(t)h=`<button class="txt ${isLate(t)||k?'late':''}" data-a="open">${st(t)==='review'?'تنتظر اعتمادك':isLate(t)?LATE:k?'موعدها قبل اللي تنتظرها':st(t)==='wait'?'تنتظر '+TEAMS[tk(open(t)[0].team)]:st(t)==='review'?'تنتظر اعتمادك':ST[st(t)]}</button>`;
+ else if(a.value.trim()||o.value||d.value||e.dataset.to)h=`<span class="dim">${!a.value.trim()?'اكتب المهمة':!o.value?'باقي العضو':!d.value?'باقي الموعد':'جاري الإرسال'}</span>`;
+ if(t)c.dataset.id=t.id;if(c._h!==h){c._h=h;c.innerHTML=h}}
+function sheet(){const b=$('t-sheet'),ed=boss(team);if(!got.tasks||!got.members)return;if(!ed){b.textContent='';shTeam='';return}
+ if(shTeam!==team||!b.firstChild){shTeam=team;b.innerHTML='<div class="scroll"><table class="xl"><thead><tr><th>المهمة</th><th>العضو</th><th>الموعد</th><th>بعدها تروح لـ (فريق أو أكثر)</th><th>الحالة</th></tr></thead><tbody id="xb"></tbody></table></div><p class="hint" style="margin-top:8px">اكتب المهمة واختر العضو والموعد، وتوصله لحالها. اسحب الجدول يسار تشوف باقي الخانات.</p>'}
+ const B=$('xb'),L=tasks.filter(t=>t.team===team&&t.state!=='done').sort(byDue),ids=new Set(L.map(t=>t.id));
+ [...B.children].forEach(e=>{if(e.dataset.r&&!ids.has(e.dataset.r)&&!e.dataset.new)e.remove();if(ids.has(e.dataset.r))delete e.dataset.new});
+ const have=new Set([...B.children].map(e=>e.dataset.r)),blank=()=>[...B.children].filter(e=>!e.dataset.r);
+ L.forEach(t=>{if(!have.has(t.id))B.insertBefore(newRow(t),blank()[0]||null)});
+ while(blank().filter(e=>!e.dataset.to&&cells(e).every(x=>!x.value)).length<4)B.append(newRow());
+ [...B.children].forEach(fill)}
+async function commit(e){clearTimeout(late1.get(e));late1.delete(e);if(!e.isConnected)return;const[t,o,d]=cells(e).map(x=>x.value.trim()),w=(e.dataset.to||'').split(',').filter(Boolean),id=e.dataset.r,x=T(id),k=shTeam;
+ if(id&&!x&&(e.wait=(e.wait||0)+1)<15){setTimeout(()=>commit(e),400);return}e.wait=0;
+ if(x){if(!t||!d)return fill(e);const v={};if(t!==x.title)v.title=t;if(o!==(mem(x.owner)?x.owner:''))v.owner=o;if(d!==x.due){v.due=d;v.moved={from:x.due,by:me()?.name||'',at:Date.now()}}
+  if([...w].sort().join()!==[...tos(x)].sort().join())v.to=w;
+  if(Object.keys(v).length&&await save(()=>db.doc('tasks/'+id).update(v)))toast(v.owner?'وصلت المهمة إلى '+mem(v.owner)?.name:v.to?(w.length?'بعدها تروح إلى '+w.map(q=>TEAMS[q]).join('، '):'ما تروح لأحد بعدها.'):'انحفظ.');delete e.dataset.tp}
+ else if(!id){if(t&&o&&d){const n='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);e.dataset.r=n;e.dataset.new=1;
+   if(await save(()=>db.doc('tasks/'+n).set({title:t,team:k,owner:o,due:d,output:'',after:[],to:w,note:'',state:'todo',by:meId||'',at:Date.now()})))toast('وصلت المهمة إلى '+(mem(o)?.name||''));else if(!T(n)){e.dataset.r='';delete e.dataset.new}}
+  if(shTeam===team&&view==='teams')sheet()}}
+$('t-sheet').addEventListener('change',v=>{const e=v.target.closest('tr');if(!e)return;clearTimeout(late1.get(e));late1.set(e,setTimeout(()=>commit(e),v.target.type==='datetime-local'?1500:0))});
+$('t-sheet').addEventListener('focusout',v=>{const e=v.target.closest('tr');if(e&&late1.has(e))commit(e)});
+const IS={new:'ما تواصلنا',sent:'تواصلنا',yes:'وافق',no:'اعتذر'},IO=Object.entries(IS);
+const lItems=l=>items.filter(x=>x.list===l.id).sort((a,b)=>(a.at||0)-(b.at||0)||(a.id<b.id?-1:1)),free=x=>!mem(x.owner),tLists=k=>lists.filter(l=>l.team===k).sort((a,b)=>(a.at||0)-(b.at||0));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9),cnt=n=>n===1?'اسم واحد':n===2?'اسمين':n<=10?n+' أسماء':n+' اسم';
+const sums=a=>`${cnt(a.length)}، وافق ${a.filter(x=>x.status==='yes').length}، واعتذر ${a.filter(x=>x.status==='no').length}`;
+function tabs(){const L=tLists(team);if(!L.some(l=>l.id===tab))tab='';put('t-tabs',boss(team)?`<div class="tabs"><button data-a="tab" data-k="" aria-pressed="${!tab}">المهام</button>${L.map(l=>`<button data-a="tab" data-k="${esc(l.id)}" aria-pressed="${l.id===tab}">${esc(l.title)}</button>`).join('')}<button data-a="newlist">+ شيت جديد</button></div>`:'')}
+let lvId='';
+function listView(){const b=$('t-list'),l=lists.find(x=>x.id===tab);$('t-sheet').hidden=!!l;if(!l){b.textContent='';lvId='';return}
+ if(lvId!==l.id){lvId=l.id;b.innerHTML='<div class="row sp" style="margin-bottom:10px"><div><p id="lsum"></p><p class="dim" id="lper"></p></div><div class="row"><button data-a="paste">الصق أسماء</button><button data-a="deal" id="ldeal">وزّع الباقي بالتساوي</button><button class="txt" data-a="editlist">إعدادات الشيت</button></div></div><div class="scroll"><table class="xl ls"><thead><tr><th>الاسم</th><th>المسؤول</th><th>الحالة</th><th>ملاحظة</th></tr></thead><tbody id="lb"></tbody><tfoot><tr><td><input id="ladd" maxlength="120" placeholder="اكتب اسم واضغط إدخال" aria-label="اسم جديد"></td><td colspan="3"></td></tr></tfoot></table></div>'}
+ const a=lItems(l),f=a.filter(free),B=$('lb'),A=document.activeElement,M=members.filter(m=>m.team===l.team);
+ $('lsum').textContent=a.length?sums(a)+(f.length?`، وبدون مسؤول ${f.length}`:''):'الشيت فاضي. اكتب الأسماء أو الصقها مرة وحدة.';
+ $('lper').textContent=M.map(m=>[m.name,a.filter(x=>x.owner===m.id).length]).filter(x=>x[1]).map(x=>x[0]+' '+x[1]).join('، ');$('ldeal').hidden=!f.length||!M.length;
+ const ids=new Set(a.map(x=>x.id));[...B.children].forEach(e=>{if(!ids.has(e.dataset.i))e.remove()});const have=new Map([...B.children].map(e=>[e.dataset.i,e]));
+ a.forEach(x=>{let e=have.get(x.id);if(!e){e=document.createElement('tr');e.dataset.i=x.id;e.innerHTML=`<td><input id="i-n${esc(x.id)}" data-f="name" maxlength="120" aria-label="الاسم"></td><td><select id="i-o${esc(x.id)}" data-f="owner" aria-label="المسؤول"></select></td><td><select id="i-s${esc(x.id)}" data-f="status" aria-label="الحالة">${opts(IO,'')}</select></td><td><button data-a="item"></button></td>`;B.append(e)}
+  const[n,o,s]=cells(e),h=memO(free(x)?'':x.owner).replace('اختر العضو','بدون مسؤول');if(o!==A&&o._h!==h){o._h=h;o.innerHTML=h}if(n!==A)n.value=x.name;if(o!==A)o.value=free(x)?'':x.owner;if(s!==A)s.value=IS[x.status]?x.status:'new';e.lastElementChild.firstChild.textContent=x.note||'أضف ملاحظة'})}
+function myLists(){const m=me();if(!m)return'';const L=lists.filter(l=>l.team===m.team||items.some(x=>x.list===l.id&&x.owner===meId)).sort((a,b)=>(a.at||0)-(b.at||0));
+ return L.map(l=>{const a=lItems(l),my=a.filter(x=>x.owner===meId);
+ return `<div class="card" data-l="${esc(l.id)}"><h3>${esc(l.title)}</h3><p class="dim">${my.length?'عليك '+sums(my):'ما وزّع عليك الدايركتر أسماء للحين.'}</p>${my.length?`<div class="names">${my.map(x=>`<div class="nm" data-i="${esc(x.id)}"><button class="txt" data-a="item">${esc(x.name)}</button><select id="y-${esc(x.id)}" data-f="status" aria-label="حالة ${esc(x.name)}">${opts(IO,IS[x.status]?x.status:'new')}</select></div>`).join('')}</div>`:''}
+ ${l.team===m.team?`<div class="row"><button data-a="paste">أضف أسماء</button></div>`:''}</div>`}).join('')}
+function pasteForm(l){show({kind:'paste',id:l?.id},`<form id="pf">${top_(l?'أضف أسماء':'شيت جديد')}${l?'':'<label class="f">اسم الشيت<input id="p-title" required maxlength="40" placeholder="مثل: المتحدثين، القهاوي والمطاعم"></label>'}<label class="f">الأسماء <small>كل اسم في سطر. تقدر تلصقها من الواتساب أو الإكسل${l?'':'، أو تضيفها بعدين'}</small><textarea id="p-names" rows="8" ${l?'required':''}></textarea></label><button class="go">${l?'أضفها':'أنشئ الشيت'}</button></form>`)}
+function itemForm(x){const c=boss(x.team)||x.owner===meId;show({kind:'item',id:x.id},`<form id="nf">${top_(esc(x.name))}<p>المسؤول: <b>${esc(own(x))}</b></p><label class="f">الحالة<select id="n-s">${opts(IO,IS[x.status]?x.status:'new')}</select></label><label class="f">ملاحظة<textarea id="n-n" rows="3" maxlength="500">${esc(x.note)}</textarea></label><div class="row">${c?'<button class="go">احفظ</button>':''}${boss(x.team)?'<button type="button" data-a="delitem">احذف الاسم</button>':''}</div></form>`)}
+async function addNames(l,txt){const have=new Set(lItems(l).map(x=>x.name.trim())),a=[...new Set(txt.split(/[\n\r\t]+/).map(x=>x.trim().slice(0,120)).filter(Boolean))].filter(x=>!have.has(x)).slice(0,300),t=Date.now();
+ if(!a.length)return 0;return await save(()=>Promise.all(a.map((name,i)=>db.doc('items/i'+uid()).set({list:l.id,team:l.team,name,owner:'',status:'new',note:'',at:t+i}))))?a.length:-1}
+const setItems=(a,o)=>save(()=>Promise.all(a.map(x=>db.doc('items/'+x.id).update({owner:o(x)}))));
+async function listAct(a,b){const l=lists.find(x=>x.id===(b.closest('[data-l]')?.dataset.l||dlg?.id||tab)),x=items.find(y=>y.id===(b.closest('[data-i]')?.dataset.i||dlg?.id));
+ if(a==='tab'){tab=b.dataset.k;render()}if(a==='newlist')pasteForm();if(a==='paste'&&l)pasteForm(l);if(a==='item'&&x)itemForm(x);
+ if(a==='golist'){team=tk(b.dataset.t);tab=b.dataset.k;location.hash='teams';render()}
+ if(a==='editlist'&&l)show({kind:'list',id:l.id},`<form id="gf">${top_('إعدادات الشيت')}<label class="f">الاسم<input id="g-t" required maxlength="40" value="${esc(l.title)}"></label><div class="row"><button class="go">احفظ</button><button type="button" data-a="dellist">احذف الشيت</button></div></form>`);
+ if(a==='deal'&&l){const F=lItems(l).filter(free),M=members.filter(m=>m.team===l.team),P=M.some(m=>m.role==='member')?M.filter(m=>m.role==='member'):M,n=new Map(P.map(m=>[m.id,lItems(l).filter(x=>x.owner===m.id).length])),to={};
+  F.forEach(x=>{const k=[...n].sort((p,q)=>p[1]-q[1])[0][0];to[x.id]=k;n.set(k,n.get(k)+1)});b.disabled=true;if(await setItems(F,x=>to[x.id]))toast('توزعت الأسماء على '+(P.length===1?P[0].name:P.length+' أعضاء')+'.',()=>setItems(F,()=>''));b.disabled=false}
+ if(a==='delitem'&&x&&await save(()=>db.doc('items/'+x.id).delete())){shut();toast('انحذف الاسم.',()=>save(()=>db.doc('items/'+x.id).set(clean(x))))}
+ if(a==='dellist'&&l&&sure(b,'متأكد؟ بتنحذف كل الأسماء اللي فيه')){const I=lItems(l);if(await save(async()=>{await Promise.all(I.map(x=>db.doc('items/'+x.id).delete()));await db.doc('lists/'+l.id).delete()})){shut();toast('انحذف الشيت.')}}}
+async function listSubmit(f){const l=lists.find(x=>x.id===dlg?.id);
+ if(f.id==='pf'){let L=l;if(!dlg.id){L={id:'l'+uid(),title:$('p-title').value.trim(),team,at:Date.now()};if(!L.title||!await save(()=>db.doc('lists/'+L.id).set(clean(L))))return;if(!lists.some(x=>x.id===L.id))lists=[...lists,L];tab=L.id}
+  if(!L)return;const n=await addNames(L,$('p-names').value);if(n<0)return;shut();toast(n?'انضاف '+cnt(n)+'.':l?'كل الأسماء موجودة من قبل.':'انضاف الشيت.');render()}
+ if(f.id==='nf'&&await save(()=>db.doc('items/'+dlg.id).update({status:$('n-s').value,note:$('n-n').value.trim()})))shut();
+ if(f.id==='gf'&&$('g-t').value.trim()&&await save(()=>db.doc('lists/'+dlg.id).update({title:$('g-t').value.trim()})))shut()}
+document.addEventListener('change',e=>{const f=e.target.dataset.f,i=e.target.closest('[data-i]')?.dataset.i,x=i&&items.find(y=>y.id===i),v=e.target.value.trim();if(!f||!x)return;if(f==='name'&&!v){e.target.value=x.name;return}
+ if(x[f]!==v)save(()=>db.doc('items/'+i).update({[f]:v})).then(k=>{if(k&&f==='owner'&&v)toast('صار على '+mem(v)?.name);e.target.blur();render()})});
+document.addEventListener('keydown',e=>{if(e.target.id==='ladd'&&e.key==='Enter'){e.preventDefault();addOne()}});
+document.addEventListener('focusout',e=>{if(e.target.id==='ladd')addOne()});
+async function addOne(){const e=$('ladd'),v=e.value.trim(),l=lists.find(x=>x.id===tab);if(!v||!l)return;e.value='';const n=await addNames(l,v);if(n<0)e.value=v;else if(!n)toast('الاسم موجود من قبل.')}
+function owners(v){const k=$('f-team').value;$('f-owner').innerHTML=opts([['','ما تحدد للحين'],...members.filter(m=>m.team===k||isTop(m)).map(m=>[m.id,m.name])],v||'')}
+const vals=()=>({title:$('f-title').value.trim(),team:$('f-team').value,owner:$('f-owner').value,due:$('f-due').value,output:$('f-output').value.trim(),after:[...document.querySelectorAll('[name=after]:checked')].map(e=>e.value),to:[...document.querySelectorAll('[name=to]:checked')].map(e=>e.value).filter(x=>x!==$('f-team').value),note:$('f-note').value.trim()});
+function warn(){const v=vals(),e=evDate(),b=v.after.map(T).filter(d=>d&&d.state!=='done'&&time(d)>=time(v));
+ $('warn').textContent=!v.due?'':b.length?`انتبه: "${b[0].title}" موعدها ${when(b[0])}، يعني بعد موعد مهمتك.`:e&&dd(e,v.due)>0?'انتبه: الموعد بعد يوم المعرض.':''}
+
+function who(){const m=me();if(!m)return;show({kind:'who'},`<form>${top_(esc(m.name))}<div class="row">${TEAMS[m.team]?tag(m.team):''}<span class="st">${ROLES[m.role]||ROLES.member}</span></div>
+ ${isTop(m)?'<button type="button" data-a="event">اسم المعرض وتاريخه</button>':''}<button type="button" data-a="out">تسجيل خروج</button></form>`)}
+function memForm(id){const m=mem(id),pm=isTop(me());show({kind:'mem',id},`<form id="mf">${top_('بيانات العضو')}<label class="f">الاسم<input id="m-name" required maxlength="50" value="${esc(m?.name)}"></label>
+ ${pm?`<label class="f">الفريق<select id="m-team">${opts([...TO,['mgmt','رئاسة النادي']],m?.team||team)}</select></label>`:''}
+ ${pm?`<label class="f">الدور<select id="m-role">${opts(Object.entries(ROLES),m?.role||'member')}</select></label>`:''}
+ <div class="row"><button class="go">احفظ</button>${m&&id!==meId&&(pm||m.role==='member')?'<button type="button" data-a="delmem">احذف العضو</button>':''}</div></form>`)}
+function evForm(){show({kind:'event'},`<form id="ef">${top_('المعرض')}<label class="f">الاسم<input id="e-name" required maxlength="60" value="${esc(set.name||'معرض الإعلام')}"></label><label class="f">يوم المعرض<input id="e-date" type="date" value="${esc(set.date)}"></label><div><button class="go">احفظ</button></div></form>`)}
+
+function handin(t){const b=boss(t.team),d=leadOf(t);show({kind:'hand',id:t.id},`<form id="hf">${top_(b?'خلصت المهمة':'سلّم شغلك')}<p><b>${esc(t.title)}</b>${b?'':`<br><span class="dim">يروح ${d?'إلى '+esc(d.name)+' (الدايركتر)':'لمدير المشروع'} يشوفه ويعتمده.</span>`}</p><label class="f">رابط الشغل <small>فيديو أو تصميم أو ملف: ارفعه على قوقل درايف بحسابك الجامعي، وافتح المشاركة لأي شخص من الجامعة معه الرابط، والصقه هنا</small><input id="h-link" type="url" dir="ltr" value="${esc(t.work)}"></label><label class="f">ملاحظة <small>اختياري</small><textarea id="h-note" rows="2" maxlength="500">${esc(t.workNote)}</textarea></label><p class="err" id="herr"></p><button class="go">${b?'تمام، خلصت':'سلّمها'}</button></form>`)}
+async function state(t,s,x={}){const old=t.state||'todo';if(await save(()=>db.doc('tasks/'+t.id).update({...x,state:s,doneAt:s==='done'?Date.now():null}))&&s==='done'){if(dlg?.kind==='detail')shut();
+ const n=[...new Set([...kids(t).map(x=>x.team),...tos(t)])].filter(k=>k!==t.team);
+ toast(n.length?'تمت. الدور الحين على '+n.map(k=>TEAMS[tk(k)]).join('، '):'تمت، يعطيك العافية.',()=>save(()=>db.doc('tasks/'+t.id).update({state:old,doneAt:null})))}}
+const sure=(b,m)=>b.dataset.ok?true:(b.dataset.ok=1,b.textContent=m,b.className='late',false);
+
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.closest('[data-id]')?.dataset.id,t=id&&T(id);
+ if(a==='shut')shut();if(a==='open'||a==='jump')detail(id);if(a==='who')who();if(a==='event')evForm();
+ if(a==='new')taskForm({team:view==='teams'?team:me()?.team});
+ if(a==='next')taskForm({team:b.dataset.k,after:[id],output:t.output});
+ if(a==='done')handin(t);if(a==='okay')state(t,'done');if(a==='back')backForm(t);if(a==='see')see(b.dataset.u,b.dataset.n);if(a==='reopen')state(t,'todo');if(a==='edit')taskForm(t,id);
+ if(a==='team'){team=b.dataset.k;ls.set('team',team);render()}
+ listAct(a,b);if(a==='cday'){cD=b.dataset.k;render();if(innerWidth<800)$('cday').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}if(a==='cteam'){cT=cT===b.dataset.k?'':b.dataset.k;render()}
+ if(a==='cmon'){const n=+b.dataset.k,d=new Date;if(n){cM=new Date(cM.getFullYear(),cM.getMonth()+n,1);cD=key(d).slice(0,7)===key(cM).slice(0,7)?key(d):key(cM)}else{cM=null;cD=''}render()}
+ if(a==='to'){const e=b.closest('tr'),q=new Set((e.dataset.to||'').split(',').filter(Boolean)),k=b.dataset.k;q.has(k)?q.delete(k):q.add(k);e.dataset.to=[...q].join(',');if(e.dataset.r)e.dataset.tp='1';fill(e);e.querySelector(`.tos [data-k=${k}]`)?.focus();commit(e)}if(a==='mail')mailForm();if(a==='mails'){try{await navigator.clipboard.writeText(mailTo().join(', '));toast('تم نسخ الإيميلات.')}catch{toast('ما قدرت أنسخ من هالجهاز.')}}if(a==='pick'){pick=b.dataset.k;render()}if(a==='accept'){const p=pend.find(x=>x.id===b.dataset.k);if(p)save(()=>db.doc('members/'+p.id).update(isTop(me())&&ROLES[p.want]?{ok:true,role:p.want}:{ok:true})).then(x=>x&&toast('انضم للنادي.'))}if(a==='reject'&&sure(b,'متأكد؟'))save(()=>db.doc('members/'+b.dataset.k).delete());if(a==='login')login();if(a==='fake'){if(b.dataset.k){dIn=true;enter('new')}else{gate(LOGIN);$('lerr').textContent='هذا مو إيميل جامعي. اختر حسابك اللي ينتهي بـ '+DOMAIN}}if(a==='out'){shut();auth?auth.signOut():toast('في نسخة التجربة ما فيه حساب تطلع منه.')}
+ if(a==='mem')memForm(b.dataset.k);
+ if(a==='copy'){const w=open(t);const s=`تذكير: ${t.title}\nالمسؤول: ${own(t)} (فريق ${TEAMS[tk(t.team)]})\nالموعد: ${when(t)}${w.length?'\nتنتظر: '+w.map(d=>d.title+' من '+TEAMS[tk(d.team)]).join('، '):''}`;try{await navigator.clipboard.writeText(s);toast('تم نسخ التذكير، الصقه في الواتساب.')}catch{toast('ما قدرت أنسخ من هالجهاز.')}}
+ if(a==='del'&&sure(b,'متأكد؟ اضغط مرة ثانية')){const x=T(dlg.id);if(x&&await save(()=>db.doc('tasks/'+x.id).delete())){shut();toast('انحذفت المهمة.',()=>save(()=>db.doc('tasks/'+x.id).set(clean(x))))}}
+ if(a==='delmem'&&sure(b,'متأكد؟ مهامه بتصير بدون مسؤول')){const x=mem(dlg.id);if(x&&await save(()=>db.doc('members/'+x.id).delete())){shut();toast('انحذف العضو.',()=>save(()=>db.doc('members/'+x.id).set(clean(x))))}}
+});
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button.go');if(!b||b.disabled)return;b.disabled=true;
+ try{
+ if(f.id==='tf'){const v=vals(),id=dlg.id,o=id&&T(id);if(!v.title)return;
+  if(o&&o.due!==v.due)v.moved={from:o.due,by:me()?.name||'',at:Date.now()};
+  if(await save(()=>id?db.doc('tasks/'+id).update(v):db.collection('tasks').add({...v,state:'todo',by:meId||'',at:Date.now()}))){shut();toast(id?'انحفظ التعديل.':'انضافت المهمة.')}}
+ if(f.id==='jf'){const n=$('j-name').value.trim(),k=$('j-team').value,first=f.dataset.first;if(!n)return;if(!k){$('jerr').textContent='اختر فريقك.';return}
+  if(first&&!await save(()=>db.doc('settings/main').set({name:'معرض الإعلام',date:$('j-date').value,start:key(new Date()),owner:meId})))return;
+  await save(()=>db.doc('members/'+meId).set({name:n,team:k,role:first?'pm':'member',want:first?'pm':$('j-role').value,email:auth.currentUser.email,ok:!!first,at:Date.now()}))}
+ if(['pf','nf','gf'].includes(f.id))await listSubmit(f);
+ if(f.id==='hf'){const t=T(dlg.id),l=$('h-link').value.trim(),x={work:l,workNote:$('h-note').value.trim()};if(l&&!/^https:\/\//.test(l)){$('herr').textContent='الرابط لازم يبدأ بـ https';return}if(t){const b=boss(t.team);shut();await state(t,b?'done':'review',{...x,sentAt:Date.now(),back:''});if(!b&&T(t.id))toast('وصلت للدايركتر، ينتظر اعتماده.')}}
+ if(f.id==='bf'){const t=T(dlg.id),n=$('b-n').value.trim();if(t&&n&&await save(()=>db.doc('tasks/'+t.id).update({state:'todo',back:n}))){shut();toast('رجعت إلى '+own(t)+'.')}}
+ if(f.id==='mf'){const v={name:$('m-name').value.trim()},id=dlg.id;if($('m-role')){v.team=$('m-team').value;v.role=$('m-role').value}if(v.name&&await save(()=>db.doc('members/'+id).update(v)))shut()}
+ if(f.id==='ef'&&await save(()=>db.doc('settings/main').update({name:$('e-name').value.trim(),date:$('e-date').value})))shut()
+ }finally{b.disabled=false}});
+document.addEventListener('change',e=>{if(e.target.id==='f-team'){owners($('f-owner').value);document.querySelectorAll('#tf [data-t]').forEach(l=>l.hidden=l.dataset.t===e.target.value)}if(e.target.id==='j-team'&&$('j-role'))$('j-role').innerHTML=opts((e.target.value==='mgmt'?['pres','vp']:['member','dir']).map(k=>[k,ROLES[k]]),'');if(e.target.id==='as')demoAs(e.target.value);if(e.target.closest('#tf'))warn()});
+$('who').onclick=who;
+$('dlg').addEventListener('close',()=>{const e=$('dlg');if(!e.open){dlg=null;if(e.querySelector('iframe')){e._h='';e.textContent=''}}});
+addEventListener('hashchange',()=>{render();scrollTo(0,Math.min(scrollY,document.querySelector('nav').offsetTop))});
+
+
+const note=m=>{$('note').hidden=!m;$('notet').textContent=m||''};
+const gate=h=>{$('gate').style.top=$('demo').offsetHeight+'px';$('gate').hidden=h===null;if(h!==null&&$('gc')._h!==h){$('gc')._h=h;$('gc').innerHTML=h}};
+const LOGIN='<div class="in"><button class="go" data-a="login">ادخل بإيميلك الجامعي</button><p class="err" id="lerr"></p><p>بتنتقل لصفحة قوقل الرسمية وتدخل فيها بحساب الجامعة. كلمة مرورك ما تمر على موقعنا.</p></div>';
+const FAKE='<div class="in"><h2>محاكاة صفحة قوقل</h2><p>في الموقع الحقيقي تنفتح هنا صفحة قوقل الرسمية. اختر وش تبي تجرّب:</p><button class="go" data-a="fake" data-k="1">أدخل بإيميل جامعي</button><button data-a="fake" data-k="">أدخل بإيميل غير جامعي</button></div>';
+let dIn=false;
+function demoAs(v){leave();location.hash='';scrollTo(0,0);if(v!=='new'){auth=null;return enter(v)}
+ auth={demo:true,currentUser:{displayName:'',email:'demo.new@psu.example'},signOut(){dIn=false;demoAs('new')}};dIn?enter('new'):gate(LOGIN)}
+const joinF=first=>`<form id="jf" ${first?'data-first="1"':''}><h2>${first?'أنت أول واحد يدخل':'اختر فريقك'}</h2>${first?'<p>بتكون مدير المشروع، وتقدر تقبل الأعضاء وتعيّن الدايركترز.</p>':''}
+ <label class="f">اسمك<input id="j-name" required maxlength="50" value="${esc(auth?.currentUser?.displayName)}"></label><label class="f">فريقك<select id="j-team">${opts(first?TO:[['','اختر'],...TO,['mgmt','رئاسة النادي']],first?'pm':'')}</select></label>
+ ${first?'':`<label class="f">دورك <small>طلبك يوصل للمسؤول ويتأكد منه، والدور ما يتفعل إلا بعد موافقته</small><select id="j-role"></select></label><p class="err" id="jerr"></p>`}
+ ${first?'<label class="f">يوم المعرض <small>تقدر تغيّره بعدين</small><input id="j-date" type="date"></label>':''}<button class="go">${first?'ابدأ المشروع':'أرسل الطلب'}</button><button type="button" class="txt" data-a="out">ادخل بحساب ثاني</button></form>`;
+const waitF=m=>`<div class="in"><h2>وصل طلبك يا ${esc(m.name)}</h2><p>${m.want&&m.want!=='member'?'بانتظار مدير المشروع يأكد دورك.':'بانتظار دايركتر '+TEAMS[tk(m.team)]+' أو مدير المشروع يقبلك.'} الصفحة بتفتح لك لحالها أول ما يقبلك.</p><button data-a="out">تسجيل خروج</button></div>`;
+async function login(){if(auth.demo)return gate(FAKE);try{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({hd:DOMAIN,prompt:'select_account'});await auth.signInWithPopup(p)}catch(e){const x=$('lerr');if(x)x.textContent=/closed|cancelled/.test(e.code||'')?'':/popup|environment|storage/.test(e.code||'')?'المتصفح منع نافذة الدخول. افتح الرابط من سفاري أو كروم.':'ما ضبط الدخول. جرّب مرة ثانية.'}}
+const rows=s=>s.docs.map(d=>({...d.data(),id:d.id}));let subs=[],live=false,wrong='';
+const lost=()=>note('انقطع الاتصال بالبيانات. حدّث الصفحة.');
+const got1=k=>{got[k]=1;render()};
+function openApp(){if(live)return;live=true;gate(null);
+ subs.push(db.collection('members').onSnapshot(s=>{const a=rows(s);members=a.filter(m=>m.ok);pend=a.filter(m=>!m.ok);got1('members')},lost),db.collection('tasks').onSnapshot(s=>{tasks=rows(s);got1('tasks')},lost),db.collection('lists').onSnapshot(s=>{lists=rows(s);render()},lost),db.collection('items').onSnapshot(s=>{items=rows(s);render()},lost))}
+function enter(uid){meId=uid;let mine,main,known=false;
+ const go=()=>{if(mine===undefined||!known)return;if(mine?.ok){if(!live)team=tk((auth&&!auth.demo&&ls.get('team'))||mine.team);openApp()}else{if(live){leave();return enter(uid)}gate(mine?waitF(mine):joinF(!main||main.owner===uid))}};
+ const off=()=>gate('<div class="in"><p class="err">ما قدرنا نوصل للبيانات. تأكد من النت وحدّث الصفحة.</p></div>');
+ subs.push(db.doc('settings/main').onSnapshot(s=>{if(!s.exists&&s.metadata.fromCache)return;main=s.exists?s.data():null;known=true;set=main?{...main}:{};got1('settings');go()},off),
+  db.doc('members/'+uid).onSnapshot(s=>{if(!s.exists&&s.metadata.fromCache)return;mine=s.exists?s.data():null;go()},off))}
+function leave(){subs.forEach(f=>f());subs=[];live=false;tasks=[];members=[];lists=[];items=[];tab='';pend=[];set={};got={};meId=null;if($('dlg').open)shut()}
+
+function demo(){const S={},L=new Set;let n=0;const M={fromCache:false},snap=p=>({id:p.split('/').pop(),exists:p in S,data:()=>S[p],metadata:M});
+ const fire=()=>setTimeout(()=>L.forEach(f=>f())),on=g=>{L.add(g);setTimeout(g);return()=>L.delete(g)};
+ const doc=p=>({id:p.split('/').pop(),async set(d){S[p]=d;fire()},async update(d){S[p]={...S[p],...d};fire()},async delete(){delete S[p];fire()},onSnapshot:f=>on(()=>f(snap(p)))});
+ db={doc,collection:c=>({async add(d){await doc(c+'/n'+(++n)).set(d)},onSnapshot:f=>on(()=>f({docs:Object.keys(S).filter(p=>p.startsWith(c+'/')).map(snap),metadata:M}))})};
+ const p2=x=>String(x).padStart(2,'0'),D=(k,h=18)=>{const d=new Date;d.setDate(d.getDate()+k);return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}T${p2(h)}:00`};
+ S['settings/main']={name:'معرض الإعلام',start:D(-16).slice(0,10),date:D(34).slice(0,10),owner:'a'};
+ [['p','ماجد','mgmt','pres'],['v','هند','mgmt','vp'],['a','عبدالإله','pm','pm'],['b','سارة','pod','dir'],['c','فهد','pod','member'],['d','نورة','dsn','dir'],['e','ريم','dsn','member'],['f','خالد','mkt','dir'],['g','لمى','mkt','member'],['h','تركي','pm','member'],['k','مها','pm','dir'],['i','جود','dsn','member',1],['j','عمر','mkt','dir',1]].forEach(([i,name,team,role,w])=>S['members/'+i]={name,team,role:w?'member':role,want:role,email:'demo.'+i+'@psu.example',ok:!w});
+ [['1','كتابة نص البروشور','pod','c',-3,'done','بروشور المعرض',[],'dsn'],['2','تصميم البروشور','dsn','e',2,'todo','بروشور المعرض',['1'],'pm'],['3','طباعة البروشور','pm','h',9,'todo','بروشور المعرض',['2'],'mkt'],['4','نشر البروشور في الحسابات','mkt','g',12,'todo','بروشور المعرض',['3'],''],
+  ['5','أسئلة ضيوف البث المباشر','pod','b',-1,'todo','البث المباشر',[],'dsn'],['6','شاشة خلفية البث','dsn','d',6,'todo','البث المباشر',['5'],'pm'],['10','تصميم شعار المعرض','dsn','e',5,'review','',[],['pm','mkt']],['7','حجز القاعة والكهرباء','pm','a',4,'todo','',[],''],['8','خطة المنشورات الأسبوعية','mkt','f',3,'todo','',[],''],['9','تسجيل حلقة التشويق','pod','c',14,'todo','حلقة التشويق',[],['mkt','dsn']]]
+ .forEach(([i,title,team,owner,k,state,output,after,to])=>S['tasks/'+i]={title,team,owner,due:D(k),state,output,after,to,note:'',link:''});
+ S['lists/s']={title:'المتحدثين',team:'pm',at:1};S['lists/c']={title:'القهاوي والمطاعم',team:'pm',at:2};
+ [['s','مقدم بودكاست رياضي','h','yes'],['s','صحفية اقتصادية','h','sent'],['s','مخرج أفلام قصيرة','a','no'],['s','مذيع أخبار','','new'],['s','صانعة محتوى تقني','','new'],['s','كاتب سيناريو','','new'],['c','قهوة قريبة من الجامعة','h','sent'],['c','مطعم برجر','','new'],['c','محل حلويات','','new']].forEach(([list,name,owner,status],i)=>S['items/i'+i]={list,team:'pm',name,owner,status,note:'',at:i});
+ S['tasks/10'].workNote='النسخة الأولى، الخلفية غامقة.';$('demo').hidden=false;$('as').innerHTML=opts([['a','مدير المشروع'],['b','دايركتر البودكاست'],['d','دايركتر التصميم'],['k','دايركتر إدارة المشاريع'],['f','دايركتر التسويق'],['c','عضو في البودكاست'],['e','عضو في التصميم'],['g','عضو في التسويق'],['h','عضو في إدارة المشاريع'],['p','رئيس النادي'],['new','شخص جديد يسجّل دخول']],'a');team='pm';enter('a')}
+
+route();setInterval(render,60000);
+if(!CONFIG.apiKey)demo();
+else if(!window.firebase?.firestore)gate('<div class="in"><p class="err">ما اكتمل تحميل الموقع. حدّث الصفحة.</p></div>');
+else{firebase.initializeApp(CONFIG);auth=firebase.auth();auth.languageCode='ar';db=firebase.firestore();auth.onAuthStateChanged(u=>{leave();if(!u){gate(LOGIN);subs.push(db.doc('settings/main').onSnapshot(s=>{if(s.exists){set={...s.data()};lamp()}},()=>{}));if(wrong){$('lerr').textContent=wrong;wrong=''}}else if(!(u.email||'').toLowerCase().endsWith('@'+DOMAIN)){wrong='هذا مو إيميل جامعي. اختر حسابك اللي ينتهي بـ '+DOMAIN;auth.signOut()}else enter(u.uid)})}
+}
+</script>
+</body>
+</html>
