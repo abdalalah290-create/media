@@ -9,9 +9,9 @@
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_SA">
 <!--OGIMAGE-->
 <meta name="theme-color" content="#3a1b49">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233a1b49'/%3E%3Cg stroke-width='3.4' stroke-linecap='round'%3E%3Cpath stroke='%236f9bff' d='M7 13v6'/%3E%3Cpath stroke='%23ff6cc4' d='M13 8v16'/%3E%3Cpath stroke='%2330d5c8' d='M19 11v10'/%3E%3Cpath stroke='%23ffb03a' d='M25 14v4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23013047'/%3E%3Cg stroke-width='3.4' stroke-linecap='round'%3E%3Cpath stroke='%239CAFB7' d='M7 13v6'/%3E%3Cpath stroke='%23F6851F' d='M13 8v16'/%3E%3Cpath stroke='%23FDB614' d='M19 11v10'/%3E%3Cpath stroke='%23EAF2EF' d='M25 14v4'/%3E%3C/g%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17101c);--soft:light-dark(#f5f1f6,#231829);--line:light-dark(#e2d9e5,#3d2c46);--ink:light-dark(#24132c,#f6eff8);--dim:light-dark(#67566e,#bcaac4);--deep:#3a1b49;--act:light-dark(#3a1b49,#f3d9ff);--on:light-dark(#fff,#2a1235);--late:light-dark(#c8102e,#ff8593);--pod:#2456e6;--dsn:#c02d86;--pm:#0b7f78;--mkt:#a86200}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -25,6 +25,74 @@ button{cursor:pointer;font-weight:600}button.go{background:var(--act);color:var(
 input,select,textarea{width:100%}:focus-visible{outline:3px solid #b56be0;outline-offset:2px}
 .dim{color:var(--dim)}.late{color:var(--late);font-weight:600}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* هوية رواد سلطان */
+:root{--navy:#013047;--orange:#F6851F;--gold:#FDB614;--slate:#9CAFB7;--mint:#EAF2EF;--coal:#16171E;
+ --page:light-dark(#EAF2EF,#0f1015);--bg:light-dark(#fff,#1b1d25);--card:light-dark(#fff,#1b1d25);--soft:light-dark(#f2f7f5,#242733);--line:light-dark(#d5e1de,#323645);
+ --ink:light-dark(#16171E,#EAF2EF);--dim:light-dark(#53656d,#9CAFB7);--deep:#013047;--act:light-dark(#013047,#FDB614);--on:light-dark(#fff,#16171E);--late:light-dark(#c62f25,#ff8a80);
+ --ok:#1f9d55;--wait:#FDB614;--bad:#d92d20;--shadow:light-dark(0 1px 2px #0130470f,0 6px 18px -6px #01304726,0 1px 2px #0005,0 8px 22px -8px #000a);
+ --pod:#2563d9;--dsn:#c2308a;--pm:#0f8078;--mkt:#c36400}
+body{background:var(--page);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.65}
+h1,h2,h3,.seg b,.lamp span,#ttl{font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",Tahoma,sans-serif;font-weight:700;letter-spacing:0}
+h2{font-size:26px;line-height:1.25}h3{font-size:18px;line-height:1.35}
+:focus-visible{outline:3px solid var(--orange)!important;outline-offset:2px}
+button,input,select,textarea{border-radius:12px;border-color:var(--line);background:var(--bg)}
+button{transition:background .15s,border-color .15s,filter .15s}button:hover{border-color:var(--slate)}button.go:hover{filter:brightness(1.12)}
+button.go,.wa{background:var(--act);color:var(--on);border-color:var(--act)}
+.wa{border-radius:12px}
+/* الرأس */
+header,#gate{background:radial-gradient(120% 90% at 50% 0%,#03476a 0%,#013047 55%,#01263a 100%)}
+#left,#gate p{color:#c5d4da}
+.lamp::before{background:radial-gradient(closest-side,#FDB61488,#F6851F2e 48%,transparent)}
+.lamp .lit{filter:drop-shadow(0 0 calc(2px + var(--p)*6px) #ffe3a3) drop-shadow(0 0 calc(var(--p)*30px) #F6851F)}
+.lamp span.lit{color:#fff3d6}
+header button{background:#ffffff14;border-color:#ffffff33}
+#gc{background:var(--page)}
+/* التبويبات */
+nav{background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 2px 10px -6px #01304733}
+nav a{font-size:16px;padding:14px 2px 11px}
+nav a[aria-current]{color:var(--ink);border-color:var(--orange)}
+main{padding-top:24px}
+section{gap:24px}.grp{gap:12px}.grp>h3{font-size:19px;padding-inline:2px}
+/* البطاقات */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;gap:10px;box-shadow:var(--shadow);border-inline-start-width:5px}
+.card.ready,.card.wait,.card.review,.pc{--sc:var(--wait)}.card.done,.pc.ok{--sc:var(--ok)}.card.lt,.pc.bad{--sc:var(--bad)}
+.card{border-inline-start:5px solid var(--sc,var(--line))}
+.card .row.sp{align-items:flex-start}
+.stt{background:light-dark(#fff1c7,#3a2f10);color:light-dark(#6b4a00,#FDB614);border-radius:999px;padding:2px 12px}
+.ok .stt{background:light-dark(#dcf3e5,#14321f);color:light-dark(#11663a,#6fdc98)}.bad .stt{background:light-dark(#fde2df,#3a1714);color:light-dark(#a8231b,#ff8a80)}
+.tag{border-radius:999px;padding:2px 11px}
+.kv small{color:var(--dim)}
+.empty{background:var(--card);border:1px dashed var(--line)}
+.seg button{background:var(--card);border-radius:14px;box-shadow:var(--shadow)}.seg button[aria-pressed=true]{background:var(--act);color:var(--on);border-color:var(--act)}
+.seg .red[aria-pressed=true]{background:var(--bad);border-color:var(--bad)}
+.pick button{background:var(--card);border-radius:14px}
+.imp{background:light-dark(#fff6e9,#2a2116);border-radius:12px;padding:10px 12px}
+/* ملخص الصباح */
+.rep{background:light-dark(#fff7ea,#251f17);border-color:light-dark(#f6d5b3,#4a3722);border-inline-start:5px solid var(--orange);padding:18px 20px;gap:4px}
+.rep>.row.sp{display:grid;grid-template-columns:1fr auto;align-items:start;gap:12px}
+.rep>.row.sp>div{text-align:start}
+.rep h3{font-size:21px;margin-top:2px}
+.rep [data-a=rephide]{min-height:40px;padding:6px 16px;border-radius:999px;background:var(--orange);color:#fff;border-color:var(--orange)}
+.rs{margin-top:14px;padding-top:12px;border-top:1px solid light-dark(#f2dcc4,#3d2e1d)}
+.rs>b{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.rs>b::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold)}.rs.bad>b::before{background:var(--bad)}
+.rs ul{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:4px}
+.rs li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding-inline-start:17px}
+.rs li .txt{padding:0;min-height:0;font-weight:600;text-align:start}
+/* الجداول والتقويم */
+.xl{background:var(--bg);border-radius:12px;overflow:hidden}.xl th{background:var(--soft)}
+.tabs{border-bottom-color:var(--navy)}.tabs [aria-pressed=true]{background:var(--act);color:var(--on)}
+.cal{background:var(--bg);box-shadow:var(--shadow);border-radius:16px}
+.cd.ev{background:var(--navy);color:#fff}.cd.now b{background:var(--orange);color:#fff}.cd.sel{box-shadow:inset 0 0 0 2px var(--orange)}
+.ni{background:var(--card);border:1px solid var(--line);border-inline-start-width:5px}
+dialog{background:var(--bg);border-radius:20px;box-shadow:0 30px 80px -20px #0009}
+dialog::backdrop{background:#01304799;backdrop-filter:blur(2px)}
+#toast{background:var(--navy);color:#fff;border-radius:14px}
+.roles label:has(:checked){border-color:var(--orange);box-shadow:inset 0 0 0 1px var(--orange)}
+.roles input,.deps input{accent-color:var(--orange)}
+#fab{background:var(--orange);border-color:var(--orange);color:#fff}
 </style>
 </head>
 <body>
